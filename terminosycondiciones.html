@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Terms Content */
+        .terms-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .terms-sidebar {
+            flex: 0 0 300px;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .terms-nav {
+            background-color: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .terms-nav-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--color-primary);
+            color: var(--color-text);
+        }
+
+        .terms-nav-list {
+            list-style: none;
+        }
+
+        .terms-nav-item {
+            margin-bottom: 12px;
+        }
+
+        .terms-nav-link {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .terms-nav-link:hover, .terms-nav-link.active {
+            color: var(--color-accent);
+            background-color: var(--color-primary);
+            transform: translateX(5px);
+        }
+
+        .terms-content {
+            flex: 1;
+            background-color: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .terms-section {
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+
+        .terms-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--color-text);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--color-primary);
+            position: relative;
+        }
+
+        .terms-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--color-accent), var(--color-secondary));
+            border-radius: 2px;
+        }
+
+        .terms-text {
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .terms-list {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .terms-list li {
+            margin-bottom: 10px;
+            color: var(--color-text);
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .terms-list li::before {
+            content: '•';
+            color: var(--color-accent);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .highlight-box {
+            background-color: var(--color-primary);
+            border-left: 4px solid var(--color-accent);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+            color: var(--color-text);
+        }
+
+        .last-updated {
+            background-color: var(--color-primary);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(253, 191, 211, 0.3);
+        }
+
+        .last-updated-icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .last-updated-text {
+            flex: 1;
+        }
+
+        .last-updated strong {
+            color: var(--color-accent);
+        }
+
+        /* Acceptance Section */
+        .acceptance-section {
+            background-color: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 50px;
+            text-align: center;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .acceptance-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .acceptance-text {
+            color: var(--color-text-light);
+            margin-bottom: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .terms-container {
+                flex-direction: column;
+            }
+
+            .terms-sidebar {
+                flex: 1;
+                position: static;
+                max-height: none;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#galeria"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="espectador.html"><i class="fas fa-user"></i> Mi Espacio</a>
+            </div>
+            <div class="auth-buttons">
+                <!-- Se llena automáticamente con auth.js -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Términos y Condiciones</h1>
+            <p class="page-subtitle">Por favor, lee atentamente nuestros términos de servicio antes de utilizar IDM Studio Art.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="last-updated">
+            <div class="last-updated-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="last-updated-text">
+                <p><strong>Última actualización:</strong> 15 de Marzo, 2024. Estos términos pueden cambiar ocasionalmente. Te notificaremos sobre cambios significativos.</p>
+            </div>
+        </div>
+        
+        <div class="terms-container">
+            <!-- Sidebar Navigation -->
+            <aside class="terms-sidebar">
+                <div class="terms-nav">
+                    <h3 class="terms-nav-title">Contenido</h3>
+                    <ul class="terms-nav-list">
+                        <li class="terms-nav-item">
+                            <a href="#introduction" class="terms-nav-link active">1. Introducción</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#definitions" class="terms-nav-link">2. Definiciones</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#account" class="terms-nav-link">3. Cuenta de Usuario</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#content" class="terms-nav-link">4. Contenido y Propiedad</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#sales" class="terms-nav-link">5. Ventas y Transacciones</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#conduct" class="terms-nav-link">6. Conducta del Usuario</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#intellectual" class="terms-nav-link">7. Propiedad Intelectual</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#liability" class="terms-nav-link">8. Limitación de Responsabilidad</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#termination" class="terms-nav-link">9. Terminación</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#disputes" class="terms-nav-link">10. Disputas y Jurisdicción</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#changes" class="terms-nav-link">11. Cambios en los Términos</a>
+                        </li>
+                        <li class="terms-nav-item">
+                            <a href="#contact" class="terms-nav-link">12. Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="terms-content">
+                <section id="introduction" class="terms-section">
+                    <h2 class="terms-section-title">1. Introducción</h2>
+                    <p class="terms-text">
+                        Bienvenido a IDM Studio Art. Estos Términos y Condiciones regulan el uso de nuestra plataforma y servicios. 
+                        Al acceder o utilizar IDM Studio Art, aceptas estar legalmente vinculado por estos términos. Si no estás de 
+                        acuerdo con alguna parte de estos términos, no podrás utilizar nuestros servicios.
+                    </p>
+                    <p class="terms-text">
+                        IDM Studio Art es una plataforma en línea que conecta artistas digitales con entusiastas del arte, coleccionistas 
+                        y compradores. Facilitamos la exhibición, promoción y venta de obras de arte digital.
+                    </p>
+                    <div class="highlight-box">
+                        <p><strong>Importante:</strong> Estos términos constituyen un acuerdo legalmente vinculante entre tú y IDM Studio Art. 
+                        Te recomendamos leerlos detenidamente antes de utilizar nuestros servicios.</p>
+                    </div>
+                </section>
+                
+                <section id="definitions" class="terms-section">
+                    <h2 class="terms-section-title">2. Definiciones</h2>
+                    <p class="terms-text">
+                        Para los propósitos de estos Términos y Condiciones:
+                    </p>
+                    <ul class="terms-list">
+                        <li><strong>"Plataforma"</strong> se refiere al sitio web IDM Studio Art y todas sus funcionalidades.</li>
+                        <li><strong>"Usuario"</strong> es cualquier persona que acceda o utilice la Plataforma.</li>
+                        <li><strong>"Artista"</strong> es un Usuario que publica y vende sus obras en la Plataforma.</li>
+                        <li><strong>"Comprador"</strong> es un Usuario que adquiere obras a través de la Plataforma.</li>
+                        <li><strong>"Contenido"</strong> incluye todas las obras, imágenes, textos y otros materiales publicados en la Plataforma.</li>
+                        <li><strong>"Servicios"</strong> se refiere a todas las funcionalidades proporcionadas por IDM Studio Art.</li>
+                    </ul>
+                </section>
+                
+                <section id="account" class="terms-section">
+                    <h2 class="terms-section-title">3. Cuenta de Usuario</h2>
+                    <p class="terms-text">
+                        Para utilizar ciertas funcionalidades de IDM Studio Art, debes registrarte y crear una cuenta. 
+                        Al crear una cuenta, aceptas:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Proporcionar información precisa, actual y completa durante el registro.</li>
+                        <li>Mantener la seguridad de tu cuenta y contraseña.</li>
+                        <li>Notificarnos inmediatamente sobre cualquier uso no autorizado de tu cuenta.</li>
+                        <li>Ser responsable de todas las actividades que ocurran bajo tu cuenta.</li>
+                        <li>No crear cuentas utilizando información falsa o de terceros sin su autorización.</li>
+                    </ul>
+                    <p class="terms-text">
+                        Nos reservamos el derecho de suspender o terminar cuentas que violen estos términos o que, a nuestro 
+                        criterio, presenten comportamientos fraudulentos o inapropiados.
+                    </p>
+                </section>
+                
+                <section id="content" class="terms-section">
+                    <h2 class="terms-section-title">4. Contenido y Propiedad</h2>
+                    <p class="terms-text">
+                        Al publicar contenido en IDM Studio Art, declaras y garantizas que:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Eres el creador original del contenido o tienes los derechos necesarios para publicarlo.</li>
+                        <li>El contenido no infringe derechos de autor, marcas registradas u otros derechos de propiedad intelectual.</li>
+                        <li>El contenido no es ilegal, obsceno, difamatorio, amenazante o que viole derechos de privacidad.</li>
+                        <li>El contenido no contiene virus, malware u otro código dañino.</li>
+                    </ul>
+                    <p class="terms-text">
+                        Los artistas conservan todos los derechos de propiedad intelectual sobre sus obras. Sin embargo, 
+                        al publicar contenido en IDM Studio Art, otorgas a la plataforma una licencia no exclusiva, 
+                        mundial y libre de regalías para mostrar, distribuir y promover tu contenido en relación con 
+                        nuestros servicios.
+                    </p>
+                    <div class="highlight-box">
+                        <p><strong>Nota importante:</strong> IDM Studio Art se reserva el derecho de eliminar cualquier contenido 
+                        que consideremos viola estos términos o es inapropiado, a nuestro exclusivo criterio.</p>
+                    </div>
+                </section>
+                
+                <section id="sales" class="terms-section">
+                    <h2 class="terms-section-title">5. Ventas y Transacciones</h2>
+                    <p class="terms-text">
+                        IDM Studio Art actúa como intermediario entre artistas y compradores. No somos parte en la 
+                        transacción entre el artista y el comprador, excepto para procesar los pagos.
+                    </p>
+                    <p class="terms-text">
+                        <strong>Para Artistas:</strong>
+                    </p>
+                    <ul class="terms-list">
+                        <li>Eres responsable de establecer precios precisos para tus obras.</li>
+                        <li>Aceptas que IDM Studio Art retendrá una comisión del 15% sobre cada venta.</li>
+                        <li>Debes cumplir con los plazos de entrega establecidos para obras físicas.</li>
+                        <li>Eres responsable de la autenticidad y calidad de las obras que vendes.</li>
+                    </ul>
+                    <p class="terms-text">
+                        <strong>Para Compradores:</strong>
+                    </p>
+                    <ul class="terms-list">
+                        <li>Al realizar una compra, aceptas pagar el precio total indicado.</li>
+                        <li>Las ventas son finales, excepto en casos de obras no entregadas o significativamente diferentes a lo descrito.</li>
+                        <li>Eres responsable de revisar las descripciones de las obras antes de comprar.</li>
+                    </ul>
+                </section>
+                
+                <section id="conduct" class="terms-section">
+                    <h2 class="terms-section-title">6. Conducta del Usuario</h2>
+                    <p class="terms-text">
+                        Al utilizar IDM Studio Art, aceptas no:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Publicar contenido ilegal, fraudulento, engañoso, difamatorio u obsceno.</li>
+                        <li>Infringir derechos de propiedad intelectual de terceros.</li>
+                        <li>Utilizar la plataforma para actividades comerciales no autorizadas.</li>
+                        <li>Suplantar la identidad de otra persona o entidad.</li>
+                        <li>Interferir con la seguridad o el funcionamiento de la plataforma.</li>
+                        <li>Recopilar información de otros usuarios de manera automatizada.</li>
+                        <li>Participar en conductas de acoso hacia otros usuarios.</li>
+                    </ul>
+                    <p class="terms-text">
+                        El incumplimiento de estas normas puede resultar en la terminación de tu cuenta y posible 
+                        acción legal en casos graves.
+                    </p>
+                </section>
+                
+                <section id="intellectual" class="terms-section">
+                    <h2 class="terms-section-title">7. Propiedad Intelectual</h2>
+                    <p class="terms-text">
+                        Todo el contenido de la plataforma IDM Studio Art, incluyendo pero no limitado a logotipos, 
+                        diseño gráfico, código fuente y textos, es propiedad de IDM Studio Art o de sus licenciantes 
+                        y está protegido por leyes de propiedad intelectual.
+                    </p>
+                    <p class="terms-text">
+                        Los artistas conservan todos los derechos sobre sus obras originales. Sin embargo, al 
+                        publicar contenido en nuestra plataforma, otorgas a IDM Studio Art el derecho a:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Mostrar tu obra en la plataforma y en materiales promocionales.</li>
+                        <li>Adaptar el formato de tu obra para su correcta visualización en diferentes dispositivos.</li>
+                        <li>Utilizar miniaturas de tu obra en funciones sociales de la plataforma.</li>
+                    </ul>
+                    <p class="terms-text">
+                        Estas licencias continúan incluso si dejas de utilizar nuestros servicios, para contenido 
+                        que ya haya sido compartido con otros usuarios.
+                    </p>
+                </section>
+                
+                <section id="liability" class="terms-section">
+                    <h2 class="terms-section-title">8. Limitación de Responsabilidad</h2>
+                    <p class="terms-text">
+                        IDM Studio Art se proporciona "tal cual" y "según disponibilidad". No garantizamos que el 
+                        servicio sea ininterrumpido, oportuno, seguro o libre de errores.
+                    </p>
+                    <p class="terms-text">
+                        En la medida máxima permitida por la ley, IDM Studio Art no será responsable por:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Daños indirectos, incidentales o consecuentes.</li>
+                        <li>Pérdida de beneficios, datos o oportunidades de negocio.</li>
+                        <li>Conducta o contenido de terceros en la plataforma.</li>
+                        <li>Disputas entre usuarios.</li>
+                        <li>Daños resultantes de interrupciones del servicio.</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <p><strong>Nota:</strong> Nuestra responsabilidad total hacia ti por cualquier reclamo bajo 
+                        estos términos no excederá la cantidad que hayas pagado a IDM Studio Art en los últimos 
+                        6 meses, o $100 USD, lo que sea mayor.</p>
+                    </div>
+                </section>
+                
+                <section id="termination" class="terms-section">
+                    <h2 class="terms-section-title">9. Terminación</h2>
+                    <p class="terms-text">
+                        Puedes cerrar tu cuenta en cualquier momento a través de la configuración de tu perfil. 
+                        Al cerrar tu cuenta, puedes perder acceso a contenido y funcionalidades.
+                    </p>
+                    <p class="terms-text">
+                        Nos reservamos el derecho de suspender o terminar tu acceso a IDM Studio Art en cualquier 
+                        momento, con o sin causa, con o sin previo aviso. Las razones para la terminación pueden incluir:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Violación de estos términos y condiciones.</li>
+                        <li>Comportamiento fraudulento o ilegal.</li>
+                        <li>Actividad que pueda crear responsabilidad para IDM Studio Art.</li>
+                        <li>Interrupción prolongada de la actividad de la cuenta.</li>
+                    </ul>
+                    <p class="terms-text">
+                        Tras la terminación, tus derechos para utilizar el servicio cesarán inmediatamente. 
+                        Las disposiciones sobre propiedad intelectual, limitación de responsabilidad y 
+                        resolución de disputas sobrevivirán a la terminación.
+                    </p>
+                </section>
+                
+                <section id="disputes" class="terms-section">
+                    <h2 class="terms-section-title">10. Disputas y Jurisdicción</h2>
+                    <p class="terms-text">
+                        Cualquier disputa relacionada con estos términos o con el uso de IDM Studio Art se 
+                        resolverá mediante arbitraje vinculante de acuerdo con las reglas de la Asociación 
+                        Americana de Arbitraje.
+                    </p>
+                    <p class="terms-text">
+                        Estas condiciones se rigen e interpretan de acuerdo con las leyes de España, sin 
+                        tener en cuenta sus disposiciones sobre conflicto de leyes.
+                    </p>
+                    <p class="terms-text">
+                        Cualquier acción legal o procedimiento relacionado con tu acceso o uso de IDM Studio Art 
+                        se someterá a la jurisdicción exclusiva de los tribunales de Madrid, España.
+                    </p>
+                </section>
+                
+                <section id="changes" class="terms-section">
+                    <h2 class="terms-section-title">11. Cambios en los Términos</h2>
+                    <p class="terms-text">
+                        Nos reservamos el derecho de modificar estos términos en cualquier momento. 
+                        Cuando lo hagamos, publicaremos los términos revisados en esta página y 
+                        actualizaremos la fecha de "Última actualización" en la parte superior.
+                    </p>
+                    <p class="terms-text">
+                        El uso continuado de IDM Studio Art después de tales cambios constituye tu 
+                        aceptación de los nuevos términos. Si no estás de acuerdo con los cambios, 
+                        debes dejar de utilizar nuestros servicios.
+                    </p>
+                    <p class="terms-text">
+                        Para cambios significativos, haremos esfuerzos razonables para notificarte 
+                        a través de la plataforma o por correo electrónico.
+                    </p>
+                </section>
+                
+                <section id="contact" class="terms-section">
+                    <h2 class="terms-section-title">12. Contacto</h2>
+                    <p class="terms-text">
+                        Si tienes preguntas sobre estos Términos y Condiciones, por favor contáctanos:
+                    </p>
+                    <ul class="terms-list">
+                        <li><strong>Correo electrónico:</strong> legal@idmstudioart.com</li>
+                        <li><strong>Dirección postal:</strong> 123 Calle Creatividad, Ciudad Arte, CP 12345, Madrid, España</li>
+                        <li><strong>Formulario de contacto:</strong> Disponible en nuestra página de contacto</li>
+                    </ul>
+                    <p class="terms-text">
+                        Nos esforzamos por responder a todas las consultas legales dentro de un plazo 
+                        razonable, generalmente dentro de los 10 días hábiles.
+                    </p>
+                </section>
+            </div>
+        </div>
+        
+        <!-- Acceptance Section -->
+        <section class="acceptance-section">
+            <h3 class="acceptance-title">Aceptación de los Términos</h3>
+            <p class="acceptance-text">
+                Al utilizar IDM Studio Art, confirmas que has leído, comprendido y aceptado estos Términos y Condiciones 
+                en su totalidad. Si no estás de acuerdo con alguna parte de estos términos, no debes utilizar nuestros servicios.
+            </p>
+            <div class="form-actions">
+                <a href="index.html" class="btn btn-outline">Volver al Inicio</a>
+                <a href="privacidad.html" class="btn btn-filled">Política de Privacidad</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#galeria"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="#eventos"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                    <li><a href="#concursos"><i class="fas fa-chevron-right"></i> Concursos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="#subir"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="#perfil"><i class="fas fa-chevron-right"></i> Perfil de Artista</a></li>
+                    <li><a href="#estadisticas"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="#recursos"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="#vender"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#ayuda"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="#terminos"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="#privacidad"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            setupTermsNavigation();
+            setupSmoothScrolling();
+        });
+
+        // Configurar navegación de términos
+        function setupTermsNavigation() {
+            const navLinks = document.querySelectorAll('.terms-nav-link');
+            const sections = document.querySelectorAll('.terms-section');
+            
+            // Configurar observador de intersección para mejor rendimiento
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Configurar clics en enlaces de navegación
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        // Actualizar navegación activa
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Desplazamiento suave
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Configurar desplazamiento suave para todos los enlaces internos
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

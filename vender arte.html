@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vender Arte - IDM Studio Art</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #4A44B5;
+            --accent-color: #FF6584;
+            --light-color: #F5F5F7;
+            --dark-color: #2A2A3C;
+            --gray-color: #8A8AA0;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #F44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9fb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        .page-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        /* Tabs Navigation */
+        .tabs-navigation {
+            display: flex;
+            background-color: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 15px;
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-available {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .badge-sold {
+            background-color: var(--gray-color);
+            color: white;
+        }
+        
+        .badge-draft {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .product-content {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .product-actions button {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        /* Forms */
+        .form-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Sales Chart */
+        .chart-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        
+        /* Orders Table */
+        .orders-table {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .table-content {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            font-weight: 600;
+            color: var(--gray-color);
+            background-color: #f9f9fb;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background-color: #d1edff;
+            color: #004085;
+        }
+        
+        .status-shipped {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Shipping Settings */
+        .shipping-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .shipping-option {
+            background-color: #f9f9fb;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+        
+        .shipping-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .shipping-title {
+            font-weight: 600;
+        }
+        
+        .shipping-price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .shipping-description {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .user-actions {
+                margin-top: 10px;
+            }
+            
+            .page-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tabs-navigation {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                min-width: 120px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo">IDM<span>StudioArt</span></div>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="explorar.html">Explorar</a></li>
+                        <li><a href="perfil-artista.html">Mi Perfil</a></li>
+                        <li><a href="subir-obra.html">Subir Obra</a></li>
+                        <li><a href="estadisticas.html">Estadísticas</a></li>
+                        <li><a href="recursos.html">Recursos</a></li>
+                        <li><a href="vender-arte.html" class="active">Vender Arte</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <a href="notificaciones.html">🔔</a>
+                    <a href="mensajes.html">✉️</a>
+                    <a href="perfil-artista.html" class="btn btn-outline">Mi Cuenta</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <div>
+                    <h1 class="page-title">Vender Arte</h1>
+                    <p class="page-subtitle">Gestiona tus ventas, configura tu tienda y haz crecer tu negocio artístico.</p>
+                </div>
+                
+                <div>
+                    <button class="btn">➕ Añadir Obra a la Venta</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tabs Navigation -->
+        <div class="tabs-navigation">
+            <div class="tab active" data-tab="overview">Resumen</div>
+            <div class="tab" data-tab="products">Mis Obras en Venta</div>
+            <div class="tab" data-tab="add-product">Añadir Obra</div>
+            <div class="tab" data-tab="orders">Pedidos</div>
+            <div class="tab" data-tab="settings">Configuración</div>
+        </div>
+        
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="overview-tab">
+            <!-- Stats Overview -->
+            <section class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">$2,450</div>
+                    <div class="stat-label">Ingresos Totales</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Obras Vendidas</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value">+12%</div>
+                    <div class="stat-label">Crecimiento Mensual</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-label">Valoración Promedio</div>
+                </div>
+            </section>
+            
+            <!-- Sales Chart -->
+            <section class="chart-container">
+                <div class="chart-header">
+                    <h3 class="chart-title">Ventas Mensuales</h3>
+                    <select class="form-control" style="width: auto;">
+                        <option>Últimos 6 meses</option>
+                        <option>Último año</option>
+                        <option>Últimos 2 años</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+            
+            <!-- Recent Orders -->
+            <section class="orders-table">
+                <div class="table-header">
+                    <h3 class="table-title">Pedidos Recientes</h3>
+                    <a href="#" class="btn btn-small btn-outline">Ver Todos</a>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido ID</th>
+                                <th>Obra</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-7842</td>
+                                <td>Bosque Encantado</td>
+                                <td>Laura Martínez</td>
+                                <td>15 Mar 2023</td>
+                                <td>$120.00</td>
+                                <td><span class="status-badge status-completed">Completado</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7841</td>
+                                <td>Dragón Ancestral</td>
+                                <td>Carlos Rodríguez</td>
+                                <td>14 Mar 2023</td>
+                                <td>$150.00</td>
+                                <td><span class="status-badge status-shipped">Enviado</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7839</td>
+                                <td>Ciudad Flotante</td>
+                                <td>Ana López</td>
+                                <td>12 Mar 2023</td>
+                                <td>$95.00</td>
+                                <td><span class="status-badge status-pending">Pendiente</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7835</td>
+                                <td>Retrato de Sirena</td>
+                                <td>Miguel Sánchez</td>
+                                <td>10 Mar 2023</td>
+                                <td>$75.00</td>
+                                <td><span class="status-badge status-completed">Completado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Products Tab -->
+        <div class="tab-content" id="products-tab">
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200/6C63FF/FFFFFF?text=Obra+1" alt="Obra" class="product-image">
+                    <div class="product-content">
+                        <div class="product-badge badge-available">Disponible</div>
+                        <h3 class="product-title">Bosque Encantado</h3>
+                        <div class="product-price">$120.00</div>
+                        <div class="product-meta">
+                            <span>Publicado: 12 Mar</span>
+                            <span>Ventas: 8</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small">Editar</button>
+                            <button class="btn btn-small btn-outline">Ver Estadísticas</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200/FF6584/FFFFFF?text=Obra+2" alt="Obra" class="product-image">
+                    <div class="product-content">
+                        <div class="product-badge badge-sold">Agotado</div>
+                        <h3 class="product-title">Dragón Ancestral</h3>
+                        <div class="product-price">$150.00</div>
+                        <div class="product-meta">
+                            <span>Publicado: 5 Mar</span>
+                            <span>Ventas: 5</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small">Reabastecer</button>
+                            <button class="btn btn-small btn-outline">Ver Estadísticas</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200/4A44B5/FFFFFF?text=Obra+3" alt="Obra" class="product-image">
+                    <div class="product-content">
+                        <div class="product-badge badge-available">Disponible</div>
+                        <h3 class="product-title">Ciudad Flotante</h3>
+                        <div class="product-price">$95.00</div>
+                        <div class="product-meta">
+                            <span>Publicado: 28 Feb</span>
+                            <span>Ventas: 3</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small">Editar</button>
+                            <button class="btn btn-small btn-outline">Ver Estadísticas</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200/4CAF50/FFFFFF?text=Obra+4" alt="Obra" class="product-image">
+                    <div class="product-content">
+                        <div class="product-badge badge-available">Disponible</div>
+                        <h3 class="product-title">Retrato de Sirena</h3>
+                        <div class="product-price">$75.00</div>
+                        <div class="product-meta">
+                            <span>Publicado: 20 Feb</span>
+                            <span>Ventas: 2</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small">Editar</button>
+                            <button class="btn btn-small btn-outline">Ver Estadísticas</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200/FF9800/FFFFFF?text=Obra+5" alt="Obra" class="product-image">
+                    <div class="product-content">
+                        <div class="product-badge badge-draft">Borrador</div>
+                        <h3 class="product-title">Atardecer Cósmico</h3>
+                        <div class="product-price">$110.00</div>
+                        <div class="product-meta">
+                            <span>Guardado: 15 Feb</span>
+                            <span>Ventas: 0</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small">Editar</button>
+                            <button class="btn btn-small btn-success">Publicar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Product Tab -->
+        <div class="tab-content" id="add-product-tab">
+            <div class="form-container">
+                <form id="add-product-form">
+                    <div class="form-section">
+                        <h3>Información de la Obra</h3>
+                        
+                        <div class="form-group">
+                            <label for="product-title">Título de la Obra *</label>
+                            <input type="text" id="product-title" class="form-control" placeholder="Ej: Atardecer en la montaña">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-description">Descripción</label>
+                            <textarea id="product-description" class="form-control" placeholder="Describe tu obra, materiales utilizados, técnica..."></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-category">Categoría *</label>
+                                <select id="product-category" class="form-control">
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="pintura-digital">Pintura Digital</option>
+                                    <option value="ilustracion">Ilustración</option>
+                                    <option value="fotografia">Fotografía</option>
+                                    <option value="arte-3d">Arte 3D</option>
+                                    <option value="concept-art">Concept Art</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-tags">Etiquetas</label>
+                                <input type="text" id="product-tags" class="form-control" placeholder="Ej: fantasía, paisaje, colorido">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="product-images">Imágenes de la Obra *</label>
+                            <input type="file" id="product-images" class="form-control" multiple accept="image/*">
+                            <small>Sube al menos una imagen de alta calidad de tu obra. Formatos: JPG, PNG (Máx. 10MB por imagen)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Precio y Disponibilidad</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price">Precio (USD) *</label>
+                                <input type="number" id="product-price" class="form-control" placeholder="0.00" min="0" step="0.01">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-quantity">Cantidad Disponible *</label>
+                                <input type="number" id="product-quantity" class="form-control" placeholder="1" min="1">
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="product-unlimited" checked>
+                            <label for="product-unlimited">Cantidad ilimitada (obra digital)</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="product-original">
+                            <label for="product-original">Es una obra original (no reproducción)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Opciones de Envío</h3>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="product-shipping" checked>
+                            <label for="product-shipping">Requiere envío físico</label>
+                        </div>
+                        
+                        <div id="shipping-options" style="display: block;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="product-weight">Peso (kg)</label>
+                                    <input type="number" id="product-weight" class="form-control" placeholder="0.5" min="0" step="0.1">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-dimensions">Dimensiones (cm)</label>
+                                    <input type="text" id="product-dimensions" class="form-control" placeholder="30x40x5">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="product-shipping-notes">Notas de Envío</label>
+                                <textarea id="product-shipping-notes" class="form-control" placeholder="Información adicional sobre el envío..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline">Guardar como Borrador</button>
+                        <button type="submit" class="btn">Publicar Obra</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Orders Tab -->
+        <div class="tab-content" id="orders-tab">
+            <section class="orders-table">
+                <div class="table-header">
+                    <h3 class="table-title">Todos los Pedidos</h3>
+                    <div>
+                        <select class="form-control" style="width: auto; display: inline-block;">
+                            <option>Filtrar por estado</option>
+                            <option>Pendientes</option>
+                            <option>Completados</option>
+                            <option>Enviados</option>
+                            <option>Cancelados</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido ID</th>
+                                <th>Obra</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-7842</td>
+                                <td>Bosque Encantado</td>
+                                <td>Laura Martínez</td>
+                                <td>15 Mar 2023</td>
+                                <td>$120.00</td>
+                                <td><span class="status-badge status-completed">Completado</span></td>
+                                <td>
+                                    <button class="btn btn-small">Ver Detalles</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7841</td>
+                                <td>Dragón Ancestral</td>
+                                <td>Carlos Rodríguez</td>
+                                <td>14 Mar 2023</td>
+                                <td>$150.00</td>
+                                <td><span class="status-badge status-shipped">Enviado</span></td>
+                                <td>
+                                    <button class="btn btn-small">Seguimiento</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7840</td>
+                                <td>Bosque Encantado</td>
+                                <td>Elena García</td>
+                                <td>13 Mar 2023</td>
+                                <td>$120.00</td>
+                                <td><span class="status-badge status-pending">Pendiente</span></td>
+                                <td>
+                                    <button class="btn btn-small">Procesar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7839</td>
+                                <td>Ciudad Flotante</td>
+                                <td>Ana López</td>
+                                <td>12 Mar 2023</td>
+                                <td>$95.00</td>
+                                <td><span class="status-badge status-pending">Pendiente</span></td>
+                                <td>
+                                    <button class="btn btn-small">Procesar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7838</td>
+                                <td>Dragón Ancestral</td>
+                                <td>David Fernández</td>
+                                <td>11 Mar 2023</td>
+                                <td>$150.00</td>
+                                <td><span class="status-badge status-completed">Completado</span></td>
+                                <td>
+                                    <button class="btn btn-small">Ver Detalles</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7837</td>
+                                <td>Retrato de Sirena</td>
+                                <td>Sofía Ramírez</td>
+                                <td>10 Mar 2023</td>
+                                <td>$75.00</td>
+                                <td><span class="status-badge status-cancelled">Cancelado</span></td>
+                                <td>
+                                    <button class="btn btn-small">Ver Razón</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-7835</td>
+                                <td>Retrato de Sirena</td>
+                                <td>Miguel Sánchez</td>
+                                <td>10 Mar 2023</td>
+                                <td>$75.00</td>
+                                <td><span class="status-badge status-completed">Completado</span></td>
+                                <td>
+                                    <button class="btn btn-small">Ver Detalles</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings-tab">
+            <div class="form-container">
+                <form id="settings-form">
+                    <div class="form-section">
+                        <h3>Información de Pago</h3>
+                        
+                        <div class="form-group">
+                            <label for="bank-name">Nombre del Banco</label>
+                            <input type="text" id="bank-name" class="form-control" value="Banco Nacional">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="account-number">Número de Cuenta</label>
+                                <input type="text" id="account-number" class="form-control" value="**** **** **** 1234">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="account-type">Tipo de Cuenta</label>
+                                <select id="account-type" class="form-control">
+                                    <option value="checking">Cuenta Corriente</option>
+                                    <option value="savings">Cuenta de Ahorros</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paypal-email">Email de PayPal</label>
+                            <input type="email" id="paypal-email" class="form-control" value="artista@ejemplo.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Opciones de Envío</h3>
+                        
+                        <div class="shipping-options">
+                            <div class="shipping-option">
+                                <div class="shipping-header">
+                                    <div class="shipping-title">Envío Estándar</div>
+                                    <div class="shipping-price">$5.99</div>
+                                </div>
+                                <p class="shipping-description">Entrega en 5-7 días laborables</p>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="standard-shipping" checked>
+                                    <label for="standard-shipping">Habilitar envío estándar</label>
+                                </div>
+                            </div>
+                            
+                            <div class="shipping-option">
+                                <div class="shipping-header">
+                                    <div class="shipping-title">Envío Express</div>
+                                    <div class="shipping-price">$12.99</div>
+                                </div>
+                                <p class="shipping-description">Entrega en 2-3 días laborables</p>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="express-shipping" checked>
+                                    <label for="express-shipping">Habilitar envío express</label>
+                                </div>
+                            </div>
+                            
+                            <div class="shipping-option">
+                                <div class="shipping-header">
+                                    <div class="shipping-title">Recogida en Persona</div>
+                                    <div class="shipping-price">Gratis</div>
+                                </div>
+                                <p class="shipping-description">El cliente recoge la obra en tu estudio</p>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="pickup-shipping">
+                                    <label for="pickup-shipping">Habilitar recogida</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="return-policy">Política de Devoluciones</label>
+                            <textarea id="return-policy" class="form-control" placeholder="Describe tu política de devoluciones...">Aceptamos devoluciones dentro de los 14 días posteriores a la recepción. La obra debe estar en perfectas condiciones.</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>Configuración de Impuestos</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tax-rate">Tasa de Impuesto (%)</label>
+                                <input type="number" id="tax-rate" class="form-control" value="21" min="0" max="100" step="0.1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="tax-included">Los impuestos están</label>
+                                <select id="tax-included" class="form-control">
+                                    <option value="included">Incluidos en el precio</option>
+                                    <option value="excluded">Añadidos al checkout</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Guardar Configuración</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IDM Studio Art</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="explorar.html">Explorar</a></li>
+                        <li><a href="artistas.html">Artistas</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Para Artistas</h3>
+                    <ul>
+                        <li><a href="subir-obra.html">Subir Obra</a></li>
+                        <li><a href="vender-arte.html">Vender Arte</a></li>
+                        <li><a href="estadisticas.html">Estadísticas</a></li>
+                        <li><a href="recursos.html">Recursos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Soporte</h3>
+                    <ul>
+                        <li><a href="centro-ayuda.html">Centro de Ayuda</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="terminos.html">Términos de Uso</a></li>
+                        <li><a href="privacidad.html">Política de Privacidad</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 IDM Studio Art. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de ejemplo para las ventas
+        const salesData = {
+            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+            data: [450, 620, 580, 710, 680, 890]
+        };
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTabs();
+            initializeSalesChart();
+            setupFormInteractions();
+        });
+
+        // Configurar funcionalidad de pestañas
+        function initializeTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover clase active de todos los tabs y contenidos
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Añadir clase active al tab clickeado y su contenido correspondiente
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Inicializar gráfico de ventas
+        function initializeSalesChart() {
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            window.salesChart = new Chart(salesCtx, {
+                type: 'bar',
+                data: {
+                    labels: salesData.labels,
+                    datasets: [{
+                        label: 'Ventas ($)',
+                        data: salesData.data,
+                        backgroundColor: '#6C63FF',
+                        borderColor: '#6C63FF',
+                        borderWidth: 0,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Configurar interacciones de formularios
+        function setupFormInteractions() {
+            // Toggle de opciones de envío
+            const shippingCheckbox = document.getElementById('product-shipping');
+            const shippingOptions = document.getElementById('shipping-options');
+            
+            shippingCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    shippingOptions.style.display = 'block';
+                } else {
+                    shippingOptions.style.display = 'none';
+                }
+            });
+            
+            // Envío de formulario de añadir producto
+            const addProductForm = document.getElementById('add-product-form');
+            addProductForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación básica
+                const title = document.getElementById('product-title').value;
+                const price = document.getElementById('product-price').value;
+                const category = document.getElementById('product-category').value;
+                
+                if (!title || !price || !category) {
+                    alert('Por favor, completa los campos obligatorios marcados con *');
+                    return;
+                }
+                
+                // Simular envío
+                const submitButton = addProductForm.querySelector('button[type="submit"]');
+                submitButton.classList.add('loading');
+                submitButton.textContent = 'Publicando...';
+                
+                setTimeout(() => {
+                    alert('¡Obra publicada exitosamente!');
+                    addProductForm.reset();
+                    submitButton.classList.remove('loading');
+                    submitButton.textContent = 'Publicar Obra';
+                    
+                    // Cambiar a la pestaña de productos
+                    document.querySelector('.tab[data-tab="products"]').click();
+                }, 1500);
+            });
+            
+            // Envío de formulario de configuración
+            const settingsForm = document.getElementById('settings-form');
+            settingsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simular guardado
+                const submitButton = settingsForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                submitButton.classList.add('loading');
+                submitButton.textContent = 'Guardando...';
+                
+                setTimeout(() => {
+                    alert('Configuración guardada correctamente');
+                    submitButton.classList.remove('loading');
+                    submitButton.textContent = originalText;
+                }, 1000);
+            });
+        }
+
+        // Funcionalidad para añadir obra desde el botón del header
+        const addProductButton = document.querySelector('.page-header-content .btn');
+        addProductButton.addEventListener('click', function() {
+            document.querySelector('.tab[data-tab="add-product"]').click();
+        });
+    </script>
+</body>
+</html>

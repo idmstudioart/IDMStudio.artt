@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+            --color-white: #fff;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            position: relative;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            border-radius: 15px;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: flex-end;
+            gap: 25px;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-top: -75px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .profile-bio {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+            max-width: 600px;
+            font-size: 1.1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Tabs Navigation */
+        .tabs-navigation {
+            background: white;
+            border-radius: 15px;
+            padding: 0 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .tabs-list {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .tab-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+            color: var(--color-text-light);
+        }
+
+        .tab-item.active {
+            color: var(--color-accent);
+            border-bottom-color: var(--color-accent);
+        }
+
+        .tab-item:hover {
+            color: var(--color-accent);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Artworks Grid */
+        .artworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .artwork-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .artwork-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .artwork-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .artwork-card-info {
+            padding: 1.5rem;
+        }
+
+        .artwork-card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artwork-card-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .artwork-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .edit-btn {
+            background: var(--color-primary);
+            color: var(--color-accent);
+            border: 1px solid var(--color-accent);
+        }
+
+        .edit-btn:hover {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .delete-btn {
+            background: #ffeaea;
+            color: #f44336;
+            border: 1px solid #ffcccc;
+        }
+
+        .delete-btn:hover {
+            background: #f44336;
+            color: white;
+        }
+
+        /* Forms */
+        .form-section {
+            background: white;
+            border-radius: 18px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(253, 191, 211, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--color-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-accent);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 5px;
+        }
+
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+        }
+
+        .stat-card-1 .stat-card-icon {
+            background: rgba(253, 191, 211, 0.2);
+            color: var(--color-accent);
+        }
+
+        .stat-card-2 .stat-card-icon {
+            background: rgba(255, 207, 226, 0.2);
+            color: var(--color-secondary);
+        }
+
+        .stat-card-3 .stat-card-icon {
+            background: rgba(233, 237, 246, 0.5);
+            color: var(--color-light);
+        }
+
+        .stat-card-4 .stat-card-icon {
+            background: rgba(253, 201, 218, 0.3);
+            color: var(--color-dark);
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-text);
+        }
+
+        .stat-card-label {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state-text {
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 18px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--color-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .profile-details {
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-actions {
+                justify-content: center;
+            }
+            
+            .artworks-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .stats-cards {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .artworks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-stats {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .tabs-list {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#galeria"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="mi.perfil.html" class="active"><i class="fas fa-user"></i> Mi Perfil</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="index.html" class="btn btn-outline">Cerrar Sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Profile Header -->
+            <section class="profile-header">
+                <div class="profile-cover"></div>
+                <div class="profile-info">
+                    <img id="profile-avatar" src="https://via.placeholder.com/150" alt="Avatar del usuario" class="profile-avatar">
+                    <div class="profile-details">
+                        <h1 class="profile-name" id="profile-name">María González</h1>
+                        <p class="profile-bio" id="profile-bio">Artista digital especializada en pintura abstracta y concept art. Amante de los colores vibrantes y las formas orgánicas.</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="artworks-count">12</div>
+                                <div class="stat-label">Obras</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="followers-count">1,245</div>
+                                <div class="stat-label">Seguidores</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="following-count">86</div>
+                                <div class="stat-label">Siguiendo</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="total-likes">2,458</div>
+                                <div class="stat-label">Me gusta</div>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-filled" id="edit-profile-btn">
+                                <i class="fas fa-edit"></i> Editar Perfil
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-share"></i> Compartir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tabs Navigation -->
+            <nav class="tabs-navigation">
+                <ul class="tabs-list">
+                    <li class="tab-item active" data-tab="artworks">Mis Obras</li>
+                    <li class="tab-item" data-tab="favorites">Favoritos</li>
+                    <li class="tab-item" data-tab="stats">Estadísticas</li>
+                    <li class="tab-item" data-tab="settings">Configuración</li>
+                </ul>
+            </nav>
+            
+            <!-- Tab Contents -->
+            <div class="tab-content active" id="artworks-tab">
+                <div class="artworks-grid" id="user-artworks">
+                    <!-- Las obras del usuario se cargarán dinámicamente aquí -->
+                </div>
+                
+                <div class="empty-state" id="empty-artworks" style="display: none;">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="empty-state-text">Aún no has publicado ninguna obra</h3>
+                    <a href="dashboard.html" class="btn btn-filled">Crear mi primera obra</a>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="favorites-tab">
+                <div class="artworks-grid" id="favorite-artworks">
+                    <!-- Las obras favoritas se cargarán dinámicamente aquí -->
+                </div>
+                
+                <div class="empty-state" id="empty-favorites" style="display: none;">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="empty-state-text">Aún no tienes obras favoritas</h3>
+                    <a href="explore.html" class="btn btn-filled">Explorar obras</a>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="stats-tab">
+                <div class="stats-cards">
+                    <div class="stat-card stat-card-1">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-card-value" id="total-views">15,678</div>
+                        <div class="stat-card-label">Visualizaciones Totales</div>
+                    </div>
+                    <div class="stat-card stat-card-2">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-card-value" id="total-likes-stats">2,458</div>
+                        <div class="stat-card-label">Me gusta Totales</div>
+                    </div>
+                    <div class="stat-card stat-card-3">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-card-value" id="total-comments">324</div>
+                        <div class="stat-card-label">Comentarios Totales</div>
+                    </div>
+                    <div class="stat-card stat-card-4">
+                        <div class="stat-card-icon">
+                            <i class="fas fa-share"></i>
+                        </div>
+                        <div class="stat-card-value" id="total-shares">189</div>
+                        <div class="stat-card-label">Compartidos</div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Estadísticas Detalladas</h3>
+                    <div id="stats-chart" style="height: 300px; background: var(--color-primary); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                        <p>Gráfico de estadísticas se cargará aquí</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="settings-tab">
+                <div class="form-section">
+                    <h3 class="section-title">Información Personal</h3>
+                    <form id="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name" class="form-label">Nombre</label>
+                                <input type="text" id="first-name" class="form-control" value="María">
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name" class="form-label">Apellido</label>
+                                <input type="text" id="last-name" class="form-control" value="González">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="username" class="form-label">Nombre de usuario</label>
+                            <input type="text" id="username" class="form-control" value="maria_artista">
+                            <div class="form-text">Este es tu nombre único en la plataforma</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="email" class="form-control" value="maria@ejemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio" class="form-label">Biografía</label>
+                            <textarea id="bio" class="form-control">Artista digital especializada en pintura abstracta y concept art. Amante de los colores vibrantes y las formas orgánicas.</textarea>
+                            <div class="form-text">Cuéntale a la comunidad sobre ti y tu trabajo</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="website" class="form-label">Sitio web</label>
+                            <input type="url" id="website" class="form-control" value="https://maria-artista.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="location" class="form-label">Ubicación</label>
+                            <input type="text" id="location" class="form-control" value="Madrid, España">
+                        </div>
+                        <button type="submit" class="btn btn-filled">Guardar Cambios</button>
+                    </form>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Cambiar Contraseña</h3>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="current-password" class="form-label">Contraseña actual</label>
+                            <input type="password" id="current-password" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password" class="form-label">Nueva contraseña</label>
+                            <input type="password" id="new-password" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password" class="form-label">Confirmar nueva contraseña</label>
+                            <input type="password" id="confirm-password" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-filled">Cambiar Contraseña</button>
+                    </form>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Preferencias</h3>
+                    <form id="preferences-form">
+                        <div class="form-group">
+                            <label class="form-label">Notificaciones por correo</label>
+                            <div>
+                                <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Comentarios en mis obras
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <input type="checkbox" checked> Nuevos seguidores
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                                    <input type="checkbox"> Mensajes directos
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" checked> Novedades y actualizaciones
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="privacy" class="form-label">Privacidad del perfil</label>
+                            <select id="privacy" class="form-control">
+                                <option value="public">Público</option>
+                                <option value="private">Privado</option>
+                            </select>
+                            <div class="form-text">Los perfiles privados solo pueden ser vistos por seguidores aprobados</div>
+                        </div>
+                        <button type="submit" class="btn btn-filled">Guardar Preferencias</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#galeria"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="#eventos"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                    <li><a href="#concursos"><i class="fas fa-chevron-right"></i> Concursos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="#subir"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="mi.perfil.html"><i class="fas fa-chevron-right"></i> Mi Perfil</a></li>
+                    <li><a href="#estadisticas"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="#recursos"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="#vender"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#ayuda"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="#terminos"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="#privacidad"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <!-- Modal para editar avatar -->
+    <div class="modal" id="avatar-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cambiar Foto de Perfil</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div style="text-align: center; margin: 20px 0;">
+                <img id="avatar-preview" src="https://via.placeholder.com/150" alt="Vista previa" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;">
+                <input type="file" id="avatar-upload" accept="image/*" style="margin-bottom: 15px;">
+                <div class="form-text">Formatos aceptados: JPG, PNG. Tamaño máximo: 2MB</div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-outline close-modal">Cancelar</button>
+                <button type="button" class="btn btn-filled" id="save-avatar">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo actualizados con los nuevos nombres e imágenes
+        const userData = {
+            id: 1,
+            firstName: "María",
+            lastName: "González",
+            username: "maria_artista",
+            email: "maria@ejemplo.com",
+            bio: "Artista digital especializada en pintura abstracta y concept art. Amante de los colores vibrantes y las formas orgánicas.",
+            avatar: "https://via.placeholder.com/150",
+            website: "https://maria-artista.com",
+            location: "Madrid, España",
+            followers: 1245,
+            following: 86,
+            artworksCount: 12,
+            totalLikes: 2458
+        };
+
+        const userArtworks = [
+            {
+                id: 1,
+                title: "Brook",
+                image: "brook.jpeg",
+                views: 1568,
+                likes: 245,
+                comments: 36,
+                created_at: "2023-10-15"
+            },
+            {
+                id: 2,
+                title: "Yum",
+                image: "yum.jpeg",
+                views: 1203,
+                likes: 189,
+                comments: 24,
+                created_at: "2023-09-28"
+            },
+            {
+                id: 3,
+                title: "Gummy",
+                image: "gummy.jpeg",
+                views: 987,
+                likes: 156,
+                comments: 18,
+                created_at: "2023-09-10"
+            },
+            {
+                id: 4,
+                title: "Cordero Au",
+                image: "lambau.jpeg",
+                views: 845,
+                likes: 132,
+                comments: 15,
+                created_at: "2023-08-22"
+            }
+        ];
+
+        const favoriteArtworks = [
+            {
+                id: 5,
+                title: "Brook",
+                artist: "Carlos López",
+                image: "brook.jpeg"
+            },
+            {
+                id: 6,
+                title: "Yum",
+                artist: "Ana Martínez",
+                image: "yum.jpeg"
+            }
+        ];
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            loadUserArtworks();
+            loadFavoriteArtworks();
+            
+            // Configurar event listeners
+            setupEventListeners();
+            setupTabs();
+        });
+
+        // Cargar datos del usuario
+        function loadUserData() {
+            document.getElementById('profile-name').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('profile-bio').textContent = userData.bio;
+            document.getElementById('profile-avatar').src = userData.avatar;
+            document.getElementById('artworks-count').textContent = userData.artworksCount;
+            document.getElementById('followers-count').textContent = userData.followers.toLocaleString();
+            document.getElementById('following-count').textContent = userData.following;
+            document.getElementById('total-likes').textContent = userData.totalLikes.toLocaleString();
+            
+            // Cargar datos en el formulario
+            document.getElementById('first-name').value = userData.firstName;
+            document.getElementById('last-name').value = userData.lastName;
+            document.getElementById('username').value = userData.username;
+            document.getElementById('email').value = userData.email;
+            document.getElementById('bio').value = userData.bio;
+            document.getElementById('website').value = userData.website;
+            document.getElementById('location').value = userData.location;
+        }
+
+        // Cargar obras del usuario
+        function loadUserArtworks() {
+            const artworksContainer = document.getElementById('user-artworks');
+            const emptyState = document.getElementById('empty-artworks');
+            
+            if (userArtworks.length === 0) {
+                artworksContainer.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            artworksContainer.innerHTML = '';
+            userArtworks.forEach(artwork => {
+                const artworkElement = document.createElement('div');
+                artworkElement.className = 'artwork-card';
+                artworkElement.innerHTML = `
+                    <a href="obra.detalle.html?id=${artwork.id}">
+                        <img src="${artwork.image}" alt="${artwork.title}">
+                    </a>
+                    <div class="artwork-card-info">
+                        <h4 class="artwork-card-title">${artwork.title}</h4>
+                        <div class="artwork-card-stats">
+                            <span><i class="fas fa-eye"></i> ${artwork.views}</span>
+                            <span><i class="fas fa-heart"></i> ${artwork.likes}</span>
+                            <span><i class="fas fa-comment"></i> ${artwork.comments}</span>
+                        </div>
+                        <div class="artwork-actions">
+                            <button class="action-btn edit-btn" data-id="${artwork.id}">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                            <button class="action-btn delete-btn" data-id="${artwork.id}">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                artworksContainer.appendChild(artworkElement);
+            });
+        }
+
+        // Cargar obras favoritas
+        function loadFavoriteArtworks() {
+            const favoritesContainer = document.getElementById('favorite-artworks');
+            const emptyState = document.getElementById('empty-favorites');
+            
+            if (favoriteArtworks.length === 0) {
+                favoritesContainer.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            favoritesContainer.innerHTML = '';
+            favoriteArtworks.forEach(artwork => {
+                const artworkElement = document.createElement('div');
+                artworkElement.className = 'artwork-card';
+                artworkElement.innerHTML = `
+                    <a href="obra.detalle.html?id=${artwork.id}">
+                        <img src="${artwork.image}" alt="${artwork.title}">
+                    </a>
+                    <div class="artwork-card-info">
+                        <h4 class="artwork-card-title">${artwork.title}</h4>
+                        <p style="color: var(--color-accent); margin-bottom: 1rem;">Por ${artwork.artist}</p>
+                        <div class="artwork-actions">
+                            <button class="action-btn delete-btn" data-id="${artwork.id}">
+                                <i class="fas fa-heart-broken"></i> Quitar de favoritos
+                            </button>
+                        </div>
+                    </div>
+                `;
+                favoritesContainer.appendChild(artworkElement);
+            });
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Botón de editar perfil
+            document.getElementById('edit-profile-btn').addEventListener('click', function() {
+                document.getElementById('settings-tab').classList.add('active');
+                document.getElementById('artworks-tab').classList.remove('active');
+                
+                // Actualizar tabs activos
+                document.querySelectorAll('.tab-item').forEach(tab => {
+                    if (tab.dataset.tab === 'settings') {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+            });
+
+            // Formulario de perfil
+            document.getElementById('profile-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Aquí iría la lógica para guardar los cambios del perfil
+                alert('Perfil actualizado correctamente');
+            });
+
+            // Formulario de contraseña
+            document.getElementById('password-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Aquí iría la lógica para cambiar la contraseña
+                alert('Contraseña cambiada correctamente');
+            });
+
+            // Formulario de preferencias
+            document.getElementById('preferences-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Aquí iría la lógica para guardar las preferencias
+                alert('Preferencias guardadas correctamente');
+            });
+
+            // Modal de avatar
+            const avatarModal = document.getElementById('avatar-modal');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            
+            document.getElementById('profile-avatar').addEventListener('click', function() {
+                avatarModal.style.display = 'flex';
+            });
+            
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    avatarModal.style.display = 'none';
+                });
+            });
+            
+            document.getElementById('save-avatar').addEventListener('click', function() {
+                // Aquí iría la lógica para guardar el nuevo avatar
+                alert('Avatar actualizado correctamente');
+                avatarModal.style.display = 'none';
+            });
+        }
+
+        // Configurar tabs
+        function setupTabs() {
+            const tabItems = document.querySelectorAll('.tab-item');
+            
+            tabItems.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Actualizar tabs activos
+                    tabItems.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar contenido correspondiente
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

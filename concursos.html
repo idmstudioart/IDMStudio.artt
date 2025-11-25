@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concursos - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-light) 100%);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            color: #444;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contests Grid */
+        .contests-section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #444;
+            font-size: 2.4rem;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #FDBFD3, #FFCFE2);
+            margin: 0.8rem auto;
+            border-radius: 2px;
+        }
+
+        .contests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contest-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+            position: relative;
+        }
+
+        .contest-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .contest-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .contest-header {
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .contest-info {
+            padding: 2rem;
+        }
+
+        .contest-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .contest-description {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .contest-prize {
+            background: var(--color-primary);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .prize-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .prize-label {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .contest-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .contest-deadline, .contest-participants {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contests-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#explorar"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="eventos.html"><i class="fas fa-calendar-alt"></i> Eventos</a>
+                <a href="concursos.html" class="active"><i class="fas fa-trophy"></i> Concursos</a>
+            </div>
+            <div class="auth-buttons">
+                <!-- Se llena automáticamente con auth.js -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Concursos de Arte</h1>
+        <p>Demuestra tu talento, gana premios increíbles y hazte conocer en la comunidad artística</p>
+    </section>
+
+    <!-- Contests Grid -->
+    <section class="contests-section">
+        <h2 class="section-title">Concursos Activos</h2>
+        <div class="contests-grid">
+            <!-- Contest 1 -->
+            <div class="contest-card">
+                <div class="contest-badge">Activo</div>
+                <div class="contest-header">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <div class="contest-info">
+                    <h3 class="contest-title">Fantasy Character Design</h3>
+                    <p class="contest-description">Crea el personaje de fantasía más original y épico. Jueces profesionales de la industria del gaming.</p>
+                    <div class="contest-prize">
+                        <div class="prize-amount">$2,000 USD</div>
+                        <div class="prize-label">Premio Principal</div>
+                    </div>
+                    <div class="contest-details">
+                        <div class="contest-deadline">
+                            <i class="fas fa-clock"></i>
+                            <span>15 días restantes</span>
+                        </div>
+                        <div class="contest-participants">
+                            <i class="fas fa-users"></i>
+                            <span>245 participantes</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-filled btn-small">Participar</button>
+                </div>
+            </div>
+
+            <!-- Contest 2 -->
+            <div class="contest-card">
+                <div class="contest-badge">Popular</div>
+                <div class="contest-header">
+                    <i class="fas fa-city"></i>
+                </div>
+                <div class="contest-info">
+                    <h3 class="contest-title">Arquitectura Futurista</h3>
+                    <p class="contest-description">Diseña ciudades y edificios del futuro. Enfoque en sostenibilidad e innovación tecnológica.</p>
+                    <div class="contest-prize">
+                        <div class="prize-amount">$1,500 USD</div>
+                        <div class="prize-label">Premio Principal</div>
+                    </div>
+                    <div class="contest-details">
+                        <div class="contest-deadline">
+                            <i class="fas fa-clock"></i>
+                            <span>8 días restantes</span>
+                        </div>
+                        <div class="contest-participants">
+                            <i class="fas fa-users"></i>
+                            <span>189 participantes</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-filled btn-small">Participar</button>
+                </div>
+            </div>
+
+            <!-- Contest 3 -->
+            <div class="contest-card">
+                <div class="contest-badge">Nuevo</div>
+                <div class="contest-header">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="contest-info">
+                    <h3 class="contest-title">Ilustración Romántica</h3>
+                    <p class="contest-description">Captura la esencia del amor y la conexión humana en tus ilustraciones. Tema libre dentro del romance.</p>
+                    <div class="contest-prize">
+                        <div class="prize-amount">$1,000 USD</div>
+                        <div class="prize-label">Premio Principal</div>
+                    </div>
+                    <div class="contest-details">
+                        <div class="contest-deadline">
+                            <i class="fas fa-clock"></i>
+                            <span>30 días restantes</span>
+                        </div>
+                        <div class="contest-participants">
+                            <i class="fas fa-users"></i>
+                            <span>78 participantes</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-filled btn-small">Participar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#galeria"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="eventos.html"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                    <li><a href="concursos.html"><i class="fas fa-chevron-right"></i> Concursos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="subir-obra.html"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="perfil-artista.html"><i class="fas fa-chevron-right"></i> Perfil de Artista</a></li>
+                    <li><a href="estadisticas.html"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="recursos.html"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="vender-arte.html"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="centro-ayuda.html"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="terminos.html"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="privacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="faq.html"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

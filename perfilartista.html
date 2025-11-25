@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - IDM Studio Art</title>
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #4A44B5;
+            --accent-color: #FF6584;
+            --light-color: #F5F5F7;
+            --dark-color: #2A2A3C;
+            --gray-color: #8A8AA0;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #F44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9fb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-follow {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-following {
+            background-color: #e0e0e0;
+            color: var(--dark-color);
+        }
+        
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 40px;
+        }
+        
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .avatar-container {
+            position: relative;
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.2);
+            object-fit: cover;
+            background-color: white;
+        }
+        
+        .avatar-edit {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: white;
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .profile-details {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .profile-username {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .profile-bio {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .stat:hover {
+            transform: translateY(-3px);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Main Content */
+        .profile-content {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .sidebar {
+            flex: 0 0 300px;
+        }
+        
+        .sidebar-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--dark-color);
+        }
+        
+        .about-text {
+            margin-bottom: 20px;
+            color: var(--gray-color);
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .info-list li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #f5f5f7;
+            border-radius: 50%;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .tab-navigation {
+            display: flex;
+            background-color: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .artwork-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .artwork-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .artwork-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .artwork-info {
+            padding: 15px;
+        }
+        
+        .artwork-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .artwork-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card-label {
+            color: var(--gray-color);
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background-color: #f5f5f7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-color);
+        }
+        
+        .edit-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--dark-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+        
+        .avatar-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #fafafa;
+            margin-bottom: 20px;
+        }
+        
+        .avatar-upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: #f5f5ff;
+        }
+        
+        .avatar-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        
+        .followers-modal-content {
+            max-width: 600px;
+        }
+        
+        .follower-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .follower-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .follower-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .follower-info {
+            flex: 1;
+        }
+        
+        .follower-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .follower-username {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .follower-actions {
+            margin-left: auto;
+        }
+        
+        /* Loading States */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .user-actions {
+                margin-top: 10px;
+            }
+            
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            .profile-actions {
+                justify-content: center;
+            }
+            
+            .profile-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .tab-navigation {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo">IDM<span>StudioArt</span></div>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="explorar.html">Explorar</a></li>
+                        <li><a href="perfil-artista.html" class="active">Mi Perfil</a></li>
+                        <li><a href="subir-obra.html">Subir Obra</a></li>
+                        <li><a href="estadisticas.html">Estadísticas</a></li>
+                        <li><a href="vender-arte.html">Vender Arte</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <a href="notificaciones.html">🔔</a>
+                    <a href="mensajes.html">✉️</a>
+                    <a href="configuracion.html" class="btn btn-outline">Configuración</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="container">
+            <div class="profile-info">
+                <div class="avatar-container">
+                    <img src="https://via.placeholder.com/150" alt="Avatar del artista" class="avatar" id="profile-avatar">
+                    <div class="avatar-edit" id="avatar-edit">✏️</div>
+                </div>
+                <div class="profile-details">
+                    <h1 class="profile-name" id="profile-name">María González</h1>
+                    <div class="profile-username" id="profile-username">@mariag_art</div>
+                    <p class="profile-bio" id="profile-bio">Artista digital especializada en ilustración de fantasía y concept art. Amante de la naturaleza y la mitología.</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat" id="stat-works">
+                            <span class="stat-value">42</span>
+                            <span class="stat-label">Obras</span>
+                        </div>
+                        <div class="stat" id="stat-followers">
+                            <span class="stat-value">1.2K</span>
+                            <span class="stat-label">Seguidores</span>
+                        </div>
+                        <div class="stat" id="stat-following">
+                            <span class="stat-value">356</span>
+                            <span class="stat-label">Siguiendo</span>
+                        </div>
+                        <div class="stat" id="stat-sales">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Ventas</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-outline" id="edit-profile-btn">Editar Perfil</button>
+                        <button class="btn" id="share-btn">Compartir</button>
+                        <button class="btn btn-follow" id="follow-btn" style="display: none;">Seguir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="profile-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Acerca de Mí</h3>
+                    <p class="about-text" id="about-text">Soy una artista digital con más de 5 años de experiencia creando mundos fantásticos y personajes únicos. Mi trabajo se centra en la creación de atmósferas inmersivas y narrativas visuales.</p>
+                    
+                    <ul class="info-list">
+                        <li><i>📍</i> <span id="info-location">Madrid, España</span></li>
+                        <li><i>🎓</i> <span id="info-education">Bellas Artes - Universidad Complutense</span></li>
+                        <li><i>💼</i> <span id="info-occupation">Artista Freelance</span></li>
+                        <li><i>🖌️</i> <span id="info-skills">Photoshop, Procreate, Blender</span></li>
+                        <li><i>📧</i> <span id="info-email">hola@mariagonzalez.com</span></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🎨</a>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Logros</h3>
+                    <ul class="info-list">
+                        <li><i>🏆</i> Mejor Artista Emergente 2022</li>
+                        <li><i>⭐</i> Obra Destacada en ArtStation</li>
+                        <li><i>🔥</i> Tendencia en Instagram</li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Enlaces</h3>
+                    <ul class="info-list">
+                        <li><a href="#" style="text-decoration: none; color: var(--dark-color);"><i>🛒</i> Tienda Online</a></li>
+                        <li><a href="#" style="text-decoration: none; color: var(--dark-color);"><i>📚</i> Tutoriales</a></li>
+                        <li><a href="#" style="text-decoration: none; color: var(--dark-color);"><i>👥</i> Comisiones</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="tab-navigation">
+                    <div class="tab active" data-tab="gallery">Galería</div>
+                    <div class="tab" data-tab="about">Acerca de</div>
+                    <div class="tab" data-tab="stats">Estadísticas</div>
+                    <div class="tab" data-tab="collections">Colecciones</div>
+                    <div class="tab" data-tab="followers">Seguidores</div>
+                </div>
+                
+                <!-- Gallery Tab -->
+                <div class="tab-content active" id="gallery-tab">
+                    <div class="gallery" id="artworks-gallery">
+                        <!-- Artwork items will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <!-- About Tab -->
+                <div class="tab-content" id="about-tab">
+                    <div class="edit-form">
+                        <form id="profile-form">
+                            <div class="form-section">
+                                <h3>Información Básica</h3>
+                                
+                                <div class="form-group">
+                                    <label for="edit-name">Nombre Completo</label>
+                                    <input type="text" id="edit-name" class="form-control" value="María González">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-username">Nombre de Usuario</label>
+                                    <input type="text" id="edit-username" class="form-control" value="@mariag_art">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-bio">Biografía</label>
+                                    <textarea id="edit-bio" class="form-control">Artista digital especializada en ilustración de fantasía y concept art. Amante de la naturaleza y la mitología.</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-about">Acerca de Mí</label>
+                                    <textarea id="edit-about" class="form-control">Soy una artista digital con más de 5 años de experiencia creando mundos fantásticos y personajes únicos. Mi trabajo se centra en la creación de atmósferas inmersivas y narrativas visuales.</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Información de Contacto</h3>
+                                
+                                <div class="form-group">
+                                    <label for="edit-location">Ubicación</label>
+                                    <input type="text" id="edit-location" class="form-control" value="Madrid, España">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-email">Email</label>
+                                    <input type="email" id="edit-email" class="form-control" value="hola@mariagonzalez.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-website">Sitio Web</label>
+                                    <input type="url" id="edit-website" class="form-control" value="https://mariagonzalez.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Información Profesional</h3>
+                                
+                                <div class="form-group">
+                                    <label for="edit-education">Formación</label>
+                                    <input type="text" id="edit-education" class="form-control" value="Bellas Artes - Universidad Complutense">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-occupation">Ocupación</label>
+                                    <input type="text" id="edit-occupation" class="form-control" value="Artista Freelance">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="edit-skills">Habilidades/Técnicas</label>
+                                    <input type="text" id="edit-skills" class="form-control" value="Photoshop, Procreate, Blender">
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancel-edit">Cancelar</button>
+                                <button type="submit" class="btn">Guardar Cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Stats Tab -->
+                <div class="tab-content" id="stats-tab">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i>👁️</i>
+                            <div class="stat-card-value">12.4K</div>
+                            <div class="stat-card-label">Impresiones</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i>👤</i>
+                            <div class="stat-card-value">8.7K</div>
+                            <div class="stat-card-label">Visitantes</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i>👍</i>
+                            <div class="stat-card-value">1.2K</div>
+                            <div class="stat-card-label">Reacciones</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <i>💬</i>
+                            <div class="stat-card-value">347</div>
+                            <div class="stat-card-label">Comentarios</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Vistas por Mes</h3>
+                        <div class="chart-placeholder">
+                            Gráfico de vistas mensuales
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Obras Más Populares</h3>
+                        <div class="chart-placeholder">
+                            Gráfico de obras populares
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collections Tab -->
+                <div class="tab-content" id="collections-tab">
+                    <div class="gallery">
+                        <div class="artwork-card">
+                            <img src="https://via.placeholder.com/300x200/6C63FF/FFFFFF?text=Colección+1" alt="Colección" class="artwork-image">
+                            <div class="artwork-info">
+                                <div class="artwork-title">Serie Fantasía</div>
+                                <div class="artwork-meta">
+                                    <span>8 obras</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="artwork-card">
+                            <img src="https://via.placeholder.com/300x200/FF6584/FFFFFF?text=Colección+2" alt="Colección" class="artwork-image">
+                            <div class="artwork-info">
+                                <div class="artwork-title">Retratos</div>
+                                <div class="artwork-meta">
+                                    <span>5 obras</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="artwork-card">
+                            <img src="https://via.placeholder.com/300x200/4A44B5/FFFFFF?text=Colección+3" alt="Colección" class="artwork-image">
+                            <div class="artwork-info">
+                                <div class="artwork-title">Estudios de Color</div>
+                                <div class="artwork-meta">
+                                    <span>12 obras</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Followers Tab -->
+                <div class="tab-content" id="followers-tab">
+                    <div class="follower-list" id="follower-list">
+                        <!-- Followers will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Avatar Upload Modal -->
+    <div class="modal" id="avatar-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Cambiar Avatar</h2>
+                <button class="modal-close" id="avatar-modal-close">&times;</button>
+            </div>
+            <div class="avatar-upload-area" id="avatar-upload-area">
+                <div class="upload-icon">📁</div>
+                <p>Haz clic para seleccionar una imagen</p>
+                <p class="btn btn-small">Seleccionar Archivo</p>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display: none;">
+                <small>Formatos aceptados: JPG, PNG (Máx. 5MB)</small>
+            </div>
+            <div class="avatar-preview-container" id="avatar-preview-container" style="display: none;">
+                <img src="" alt="Vista previa" class="avatar-preview" id="avatar-preview">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" id="avatar-cancel">Cancelar</button>
+                <button class="btn" id="avatar-save" disabled>Guardar Avatar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Followers Modal -->
+    <div class="modal" id="followers-modal">
+        <div class="modal-content followers-modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Seguidores</h2>
+                <button class="modal-close" id="followers-modal-close">&times;</button>
+            </div>
+            <div class="follower-list" id="modal-follower-list">
+                <!-- Followers will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IDM Studio Art</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="explorar.html">Explorar</a></li>
+                        <li><a href="artistas.html">Artistas</a></li>
+                        <li><a href="eventos.html">Eventos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Para Artistas</h3>
+                    <ul>
+                        <li><a href="subir-obra.html">Subir Obra</a></li>
+                        <li><a href="vender-arte.html">Vender Arte</a></li>
+                        <li><a href="estadisticas.html">Estadísticas</a></li>
+                        <li><a href="recursos.html">Recursos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Soporte</h3>
+                    <ul>
+                        <li><a href="centro-ayuda.html">Centro de Ayuda</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="terminos.html">Términos de Uso</a></li>
+                        <li><a href="privacidad.html">Política de Privacidad</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 IDM Studio Art. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Estado de la aplicación
+        const appState = {
+            currentUser: {
+                id: 1,
+                name: "Juan Delgado",
+                username: "@juandg",
+                isArtist: true
+            },
+            profileUser: {
+                id: 2,
+                name: "María González",
+                username: "@mariag_art",
+                bio: "Artista digital especializada en ilustración de fantasía y concept art. Amante de la naturaleza y la mitología.",
+                about: "Soy una artista digital con más de 5 años de experiencia creando mundos fantásticos y personajes únicos. Mi trabajo se centra en la creación de atmósferas inmersivas y narrativas visuales.",
+                location: "Madrid, España",
+                education: "Bellas Artes - Universidad Complutense",
+                occupation: "Artista Freelance",
+                skills: "Photoshop, Procreate, Blender",
+                email: "hola@mariagonzalez.com",
+                website: "https://mariagonzalez.com",
+                avatar: "https://via.placeholder.com/150",
+                followers: 1250,
+                following: 356,
+                artworks: 42,
+                sales: 24,
+                isFollowed: false
+            },
+            followers: [
+                {
+                    id: 3,
+                    name: "Carlos Rodríguez",
+                    username: "@carlos_art",
+                    avatar: "https://via.placeholder.com/150/6C63FF/FFFFFF?text=CR",
+                    isFollowed: true
+                },
+                {
+                    id: 4,
+                    name: "Ana Martínez",
+                    username: "@anamartinez",
+                    avatar: "https://via.placeholder.com/150/FF6584/FFFFFF?text=AM",
+                    isFollowed: false
+                },
+                {
+                    id: 5,
+                    name: "Luis Fernández",
+                    username: "@luis_fdez",
+                    avatar: "https://via.placeholder.com/150/4A44B5/FFFFFF?text=LF",
+                    isFollowed: true
+                },
+                {
+                    id: 6,
+                    name: "Elena Sánchez",
+                    username: "@elenasanchez",
+                    avatar: "https://via.placeholder.com/150/4CAF50/FFFFFF?text=ES",
+                    isFollowed: false
+                }
+            ],
+            artworks: [
+                {
+                    id: 1,
+                    title: "Bosque Encantado",
+                    image: "https://via.placeholder.com/300x200/6C63FF/FFFFFF?text=Obra+1",
+                    likes: 125,
+                    date: "Hace 2 días"
+                },
+                {
+                    id: 2,
+                    title: "Dragón Ancestral",
+                    image: "https://via.placeholder.com/300x200/FF6584/FFFFFF?text=Obra+2",
+                    likes: 89,
+                    date: "Hace 1 semana"
+                },
+                {
+                    id: 3,
+                    title: "Ciudad Flotante",
+                    image: "https://via.placeholder.com/300x200/4A44B5/FFFFFF?text=Obra+3",
+                    likes: 203,
+                    date: "Hace 2 semanas"
+                },
+                {
+                    id: 4,
+                    title: "Retrato de Sirena",
+                    image: "https://via.placeholder.com/300x200/4CAF50/FFFFFF?text=Obra+4",
+                    likes: 156,
+                    date: "Hace 3 semanas"
+                },
+                {
+                    id: 5,
+                    title: "Atardecer Cósmico",
+                    image: "https://via.placeholder.com/300x200/FF9800/FFFFFF?text=Obra+5",
+                    likes: 278,
+                    date: "Hace 1 mes"
+                },
+                {
+                    id: 6,
+                    title: "Guerrero Místico",
+                    image: "https://via.placeholder.com/300x200/9C27B0/FFFFFF?text=Obra+6",
+                    likes: 192,
+                    date: "Hace 1 mes"
+                }
+            ]
+        };
+
+        // DOM Elements
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const editProfileBtn = document.getElementById('edit-profile-btn');
+        const cancelEditBtn = document.getElementById('cancel-edit');
+        const profileForm = document.getElementById('profile-form');
+        const avatarEdit = document.getElementById('avatar-edit');
+        const followBtn = document.getElementById('follow-btn');
+        const statFollowers = document.getElementById('stat-followers');
+        const statFollowing = document.getElementById('stat-following');
+        
+        // Modal Elements
+        const avatarModal = document.getElementById('avatar-modal');
+        const avatarModalClose = document.getElementById('avatar-modal-close');
+        const avatarUploadArea = document.getElementById('avatar-upload-area');
+        const avatarFileInput = document.getElementById('avatar-file-input');
+        const avatarPreviewContainer = document.getElementById('avatar-preview-container');
+        const avatarPreview = document.getElementById('avatar-preview');
+        const avatarCancel = document.getElementById('avatar-cancel');
+        const avatarSave = document.getElementById('avatar-save');
+        
+        const followersModal = document.getElementById('followers-modal');
+        const followersModalClose = document.getElementById('followers-modal-close');
+        const followerList = document.getElementById('follower-list');
+        const modalFollowerList = document.getElementById('modal-follower-list');
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeProfile();
+            loadArtworks();
+            loadFollowers();
+            
+            // Mostrar u ocultar botón de seguir según si es el perfil propio
+            if (appState.currentUser.id === appState.profileUser.id) {
+                followBtn.style.display = 'none';
+            } else {
+                followBtn.style.display = 'inline-block';
+                updateFollowButton();
+            }
+        });
+
+        // Funciones de inicialización
+        function initializeProfile() {
+            // Cargar datos del perfil
+            document.getElementById('profile-name').textContent = appState.profileUser.name;
+            document.getElementById('profile-username').textContent = appState.profileUser.username;
+            document.getElementById('profile-bio').textContent = appState.profileUser.bio;
+            document.getElementById('about-text').textContent = appState.profileUser.about;
+            
+            document.getElementById('info-location').textContent = appState.profileUser.location;
+            document.getElementById('info-education').textContent = appState.profileUser.education;
+            document.getElementById('info-occupation').textContent = appState.profileUser.occupation;
+            document.getElementById('info-skills').textContent = appState.profileUser.skills;
+            document.getElementById('info-email').textContent = appState.profileUser.email;
+            
+            document.getElementById('profile-avatar').src = appState.profileUser.avatar;
+            
+            // Actualizar estadísticas
+            document.querySelector('#stat-works .stat-value').textContent = appState.profileUser.artworks;
+            document.querySelector('#stat-followers .stat-value').textContent = formatNumber(appState.profileUser.followers);
+            document.querySelector('#stat-following .stat-value').textContent = appState.profileUser.following;
+            document.querySelector('#stat-sales .stat-value').textContent = appState.profileUser.sales;
+            
+            // Rellenar formulario de edición
+            document.getElementById('edit-name').value = appState.profileUser.name;
+            document.getElementById('edit-username').value = appState.profileUser.username;
+            document.getElementById('edit-bio').value = appState.profileUser.bio;
+            document.getElementById('edit-about').value = appState.profileUser.about;
+            document.getElementById('edit-location').value = appState.profileUser.location;
+            document.getElementById('edit-education').value = appState.profileUser.education;
+            document.getElementById('edit-occupation').value = appState.profileUser.occupation;
+            document.getElementById('edit-skills').value = appState.profileUser.skills;
+            document.getElementById('edit-email').value = appState.profileUser.email;
+            document.getElementById('edit-website').value = appState.profileUser.website;
+        }
+
+        function loadArtworks() {
+            const gallery = document.getElementById('artworks-gallery');
+            gallery.innerHTML = '';
+            
+            appState.artworks.forEach(artwork => {
+                const artworkCard = document.createElement('div');
+                artworkCard.className = 'artwork-card';
+                artworkCard.innerHTML = `
+                    <img src="${artwork.image}" alt="${artwork.title}" class="artwork-image">
+                    <div class="artwork-info">
+                        <div class="artwork-title">${artwork.title}</div>
+                        <div class="artwork-meta">
+                            <span>${artwork.likes} 👍</span>
+                            <span>${artwork.date}</span>
+                        </div>
+                    </div>
+                `;
+                gallery.appendChild(artworkCard);
+            });
+        }
+
+        function loadFollowers() {
+            followerList.innerHTML = '';
+            modalFollowerList.innerHTML = '';
+            
+            appState.followers.forEach(follower => {
+                const followerItem = createFollowerItem(follower);
+                followerList.appendChild(followerItem.cloneNode(true));
+                modalFollowerList.appendChild(followerItem);
+            });
+        }
+
+        function createFollowerItem(follower) {
+            const followerItem = document.createElement('div');
+            followerItem.className = 'follower-item';
+            followerItem.innerHTML = `
+                <img src="${follower.avatar}" alt="${follower.name}" class="follower-avatar">
+                <div class="follower-info">
+                    <div class="follower-name">${follower.name}</div>
+                    <div class="follower-username">${follower.username}</div>
+                </div>
+                <div class="follower-actions">
+                    <button class="btn btn-small ${follower.isFollowed ? 'btn-following' : 'btn-follow'}" data-follower-id="${follower.id}">
+                        ${follower.isFollowed ? 'Siguiendo' : 'Seguir'}
+                    </button>
+                </div>
+            `;
+            
+            // Añadir evento al botón de seguir
+            const followBtn = followerItem.querySelector('.follower-actions button');
+            followBtn.addEventListener('click', () => {
+                toggleFollowFollower(follower.id, followBtn);
+            });
+            
+            return followerItem;
+        }
+
+        // Funcionalidad de tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Edición de perfil
+        editProfileBtn.addEventListener('click', () => {
+            // Switch to About tab which contains the edit form
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="about"]').classList.add('active');
+            document.getElementById('about-tab').classList.add('active');
+            
+            // Change button text
+            editProfileBtn.textContent = 'Editando...';
+        });
+
+        cancelEditBtn.addEventListener('click', () => {
+            // Switch back to Gallery tab
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="gallery"]').classList.add('active');
+            document.getElementById('gallery-tab').classList.add('active');
+            
+            // Reset button text
+            editProfileBtn.textContent = 'Editar Perfil';
+        });
+
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simular carga
+            editProfileBtn.classList.add('loading');
+            editProfileBtn.innerHTML = '<div class="spinner"></div>';
+            
+            // Simular delay de red
+            setTimeout(() => {
+                // Update profile information with form data
+                updateProfileFromForm();
+                
+                // Show success message
+                alert('Perfil actualizado correctamente');
+                
+                // Switch back to Gallery tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                document.querySelector('.tab[data-tab="gallery"]').classList.add('active');
+                document.getElementById('gallery-tab').classList.add('active');
+                
+                // Reset button text
+                editProfileBtn.textContent = 'Editar Perfil';
+                editProfileBtn.classList.remove('loading');
+            }, 1500);
+        });
+
+        function updateProfileFromForm() {
+            // Actualizar estado
+            appState.profileUser.name = document.getElementById('edit-name').value;
+            appState.profileUser.username = document.getElementById('edit-username').value;
+            appState.profileUser.bio = document.getElementById('edit-bio').value;
+            appState.profileUser.about = document.getElementById('edit-about').value;
+            appState.profileUser.location = document.getElementById('edit-location').value;
+            appState.profileUser.education = document.getElementById('edit-education').value;
+            appState.profileUser.occupation = document.getElementById('edit-occupation').value;
+            appState.profileUser.skills = document.getElementById('edit-skills').value;
+            appState.profileUser.email = document.getElementById('edit-email').value;
+            appState.profileUser.website = document.getElementById('edit-website').value;
+            
+            // Actualizar UI
+            initializeProfile();
+        }
+
+        // Sistema de seguidores
+        followBtn.addEventListener('click', () => {
+            toggleFollowProfile();
+        });
+
+        function toggleFollowProfile() {
+            // Simular llamada a API
+            followBtn.classList.add('loading');
+            
+            setTimeout(() => {
+                appState.profileUser.isFollowed = !appState.profileUser.isFollowed;
+                
+                if (appState.profileUser.isFollowed) {
+                    appState.profileUser.followers++;
+                    // En un caso real, aquí se añadiría el usuario actual a la lista de seguidores
+                } else {
+                    appState.profileUser.followers--;
+                    // En un caso real, aquí se eliminaría el usuario actual de la lista de seguidores
+                }
+                
+                updateFollowButton();
+                document.querySelector('#stat-followers .stat-value').textContent = formatNumber(appState.profileUser.followers);
+                followBtn.classList.remove('loading');
+            }, 800);
+        }
+
+        function toggleFollowFollower(followerId, button) {
+            // Encontrar el seguidor en el estado
+            const follower = appState.followers.find(f => f.id === followerId);
+            if (!follower) return;
+            
+            // Simular llamada a API
+            button.classList.add('loading');
+            button.disabled = true;
+            
+            setTimeout(() => {
+                follower.isFollowed = !follower.isFollowed;
+                
+                button.textContent = follower.isFollowed ? 'Siguiendo' : 'Seguir';
+                button.className = `btn btn-small ${follower.isFollowed ? 'btn-following' : 'btn-follow'}`;
+                
+                button.classList.remove('loading');
+                button.disabled = false;
+            }, 800);
+        }
+
+        function updateFollowButton() {
+            if (appState.profileUser.isFollowed) {
+                followBtn.textContent = 'Siguiendo';
+                followBtn.classList.remove('btn-follow');
+                followBtn.classList.add('btn-following');
+            } else {
+                followBtn.textContent = 'Seguir';
+                followBtn.classList.remove('btn-following');
+                followBtn.classList.add('btn-follow');
+            }
+        }
+
+        // Modal de avatar
+        avatarEdit.addEventListener('click', () => {
+            avatarModal.style.display = 'flex';
+        });
+
+        avatarModalClose.addEventListener('click', () => {
+            avatarModal.style.display = 'none';
+            resetAvatarModal();
+        });
+
+        avatarCancel.addEventListener('click', () => {
+            avatarModal.style.display = 'none';
+            resetAvatarModal();
+        });
+
+        avatarUploadArea.addEventListener('click', () => {
+            avatarFileInput.click();
+        });
+
+        avatarFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleAvatarSelection(e.target.files[0]);
+            }
+        });
+
+        avatarSave.addEventListener('click', () => {
+            // Simular subida de avatar
+            avatarSave.classList.add('loading');
+            avatarSave.innerHTML = '<div class="spinner"></div>';
+            
+            setTimeout(() => {
+                // Actualizar avatar en el estado y la UI
+                appState.profileUser.avatar = avatarPreview.src;
+                document.getElementById('profile-avatar').src = avatarPreview.src;
+                
+                // Cerrar modal
+                avatarModal.style.display = 'none';
+                resetAvatarModal();
+                
+                // Mostrar mensaje de éxito
+                alert('Avatar actualizado correctamente');
+                
+                avatarSave.classList.remove('loading');
+                avatarSave.textContent = 'Guardar Avatar';
+            }, 1500);
+        });
+
+        function handleAvatarSelection(file) {
+            // Check file type
+            if (!file.type.match('image.*')) {
+                alert('Por favor, selecciona solo archivos de imagen');
+                return;
+            }
+            
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('El archivo es demasiado grande. Máximo 5MB permitidos.');
+                return;
+            }
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                avatarPreview.src = e.target.result;
+                avatarPreviewContainer.style.display = 'block';
+                avatarSave.disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetAvatarModal() {
+            avatarPreviewContainer.style.display = 'none';
+            avatarFileInput.value = '';
+            avatarSave.disabled = true;
+        }
+
+        // Modal de seguidores
+        statFollowers.addEventListener('click', () => {
+            followersModal.style.display = 'flex';
+        });
+
+        followersModalClose.addEventListener('click', () => {
+            followersModal.style.display = 'none';
+        });
+
+        // Utilidades
+        function formatNumber(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toString();
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', (e) => {
+            if (e.target === avatarModal) {
+                avatarModal.style.display = 'none';
+                resetAvatarModal();
+            }
+            if (e.target === followersModal) {
+                followersModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

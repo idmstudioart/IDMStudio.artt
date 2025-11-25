@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir Obra - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+            --color-white: #fff;
+            --color-artist: #E84A8A;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-artist {
+            background: var(--color-artist);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-artist), var(--color-accent));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Artist Badge */
+        .artist-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Upload Container */
+        .upload-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .upload-area {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 18px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(253, 191, 211, 0.3);
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--color-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-accent);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* File Upload Area */
+        .file-upload-area {
+            border: 2px dashed var(--color-artist);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--color-primary);
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--color-secondary);
+            background-color: rgba(253, 207, 226, 0.1);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--color-secondary);
+            background-color: rgba(253, 207, 226, 0.2);
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            color: var(--color-artist);
+            margin-bottom: 1.2rem;
+        }
+
+        .file-upload-area p {
+            margin-bottom: 1.2rem;
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+        }
+
+        .preview-container {
+            display: none;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .file-info {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* Checkbox and Tags */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .checkbox-group input {
+            margin-right: 0.8rem;
+            transform: scale(1.2);
+        }
+
+        .tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .tag {
+            background-color: var(--color-primary);
+            color: var(--color-artist);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-artist);
+        }
+
+        .tag-remove {
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .tag-remove:hover {
+            color: var(--color-text);
+        }
+
+        .tag-input input {
+            border: none;
+            outline: none;
+            padding: 0.5rem 0;
+            flex-grow: 1;
+            min-width: 100px;
+            background: transparent;
+        }
+
+        /* Artist-specific options */
+        .artist-options {
+            background: var(--color-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .option-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-card {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(253, 191, 211, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.2);
+        }
+
+        .option-card.selected {
+            border-color: var(--color-artist);
+            background: rgba(232, 74, 138, 0.05);
+        }
+
+        .option-icon {
+            font-size: 2rem;
+            color: var(--color-artist);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+
+        /* Preview Sidebar */
+        .preview-sidebar {
+            flex: 0 0 320px;
+            background-color: white;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            align-self: flex-start;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .preview-card {
+            border: 1px solid rgba(253, 191, 211, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .preview-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-light) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .preview-details {
+            padding: 1.5rem;
+        }
+
+        .preview-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--color-text);
+        }
+
+        .preview-artist {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .artist-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-artist) 0%, var(--color-accent) 100%);
+            margin-right: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .preview-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--color-primary);
+            border-radius: 15px;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+
+        .tips-section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .tips-section ul {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            padding-left: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .tips-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .preview-sidebar {
+                flex: 1;
+                min-width: 100%;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .option-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="#galeria"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="mi.perfil.html"><i class="fas fa-user"></i> Mi Perfil</a>
+                <a href="subirobras.html" class="active"><i class="fas fa-upload"></i> Subir Obra</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="mi.perfil.html" class="btn btn-outline">Mi Cuenta</a>
+                <a href="#" class="btn btn-artist"><i class="fas fa-crown"></i> Artista</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Comparte tu Creación</h1>
+            <p>Sube tu obra de arte digital y compártela con la comunidad global de IDM Studio Art</p>
+            <div class="artist-badge">
+                <i class="fas fa-paint-brush"></i>
+                <span>Modo Artista - Solo para creadores verificados</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="upload-container">
+            <!-- Upload Form -->
+            <div class="upload-area">
+                <div class="form-section">
+                    <h2>Información de la Obra</h2>
+                    
+                    <div class="form-group">
+                        <label for="title">Título de la obra *</label>
+                        <input type="text" id="title" class="form-control" placeholder="Ej: Atardecer en la montaña">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Descripción</label>
+                        <textarea id="description" class="form-control" placeholder="Describe tu obra, inspiración, técnica utilizada..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Categoría *</label>
+                        <select id="category" class="form-control">
+                            <option value="">Selecciona una categoría</option>
+                            <option value="digital-painting">Pintura Digital</option>
+                            <option value="photo-manipulation">Manipulación Fotográfica</option>
+                            <option value="3d-art">Arte 3D</option>
+                            <option value="vector-art">Arte Vectorial</option>
+                            <option value="concept-art">Concept Art</option>
+                            <option value="illustration">Ilustración</option>
+                            <option value="photography">Fotografía</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="techniques">Técnicas utilizadas</label>
+                        <input type="text" id="techniques" class="form-control" placeholder="Ej: Photoshop, Illustrator, Blender...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tags">Etiquetas</label>
+                        <div class="tag-input" id="tag-container">
+                            <input type="text" id="tag-input" placeholder="Añade etiquetas...">
+                        </div>
+                        <small>Presiona Enter después de cada etiqueta</small>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Subir Archivo</h2>
+                    
+                    <div class="file-upload-area" id="upload-area">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p>Arrastra tu archivo aquí o haz clic para seleccionar</p>
+                        <button class="btn btn-artist">Seleccionar Archivo</button>
+                        <input type="file" id="file-input" accept="image/*, .psd, .ai, .blend" style="display: none;">
+                        <small>Formatos aceptados: JPG, PNG, GIF, PSD, AI, BLEND (Máx. 20MB)</small>
+                    </div>
+                    
+                    <div class="preview-container" id="preview-container">
+                        <img src="" alt="Vista previa" class="image-preview" id="image-preview">
+                        <div class="file-info" id="file-info"></div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2>Opciones para Artistas</h2>
+                    
+                    <div class="artist-options">
+                        <div class="option-row">
+                            <div class="option-card" id="option-prints">
+                                <div class="option-icon">
+                                    <i class="fas fa-print"></i>
+                                </div>
+                                <h4>Impresiones</h4>
+                                <p>Ofrece impresiones de alta calidad de tu obra</p>
+                            </div>
+                            <div class="option-card" id="option-commission">
+                                <div class="option-icon">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <h4>Comisiones</h4>
+                                <p>Permite que otros te soliciten trabajos personalizados</p>
+                            </div>
+                        </div>
+                        <div class="option-row">
+                            <div class="option-card" id="option-tutorial">
+                                <div class="option-icon">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <h4>Tutorial</h4>
+                                <p>Incluye un tutorial del proceso creativo</p>
+                            </div>
+                            <div class="option-card" id="option-timelapse">
+                                <div class="option-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <h4>Timelapse</h4>
+                                <p>Añade un video del proceso de creación</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="visibility">Visibilidad</label>
+                        <select id="visibility" class="form-control">
+                            <option value="public">Pública - Visible para todos</option>
+                            <option value="followers">Solo seguidores</option>
+                            <option value="private">Privada - Solo yo</option>
+                        </select>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="for-sale">
+                        <label for="for-sale">Disponible para venta</label>
+                    </div>
+                    
+                    <div class="form-group" id="price-container" style="display: none;">
+                        <label for="price">Precio (USD)</label>
+                        <input type="number" id="price" class="form-control" placeholder="0.00" min="0" step="0.01">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="allow-comments" checked>
+                        <label for="allow-comments">Permitir comentarios</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="allow-downloads">
+                        <label for="allow-downloads">Permitir descargas</label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-outline">Guardar como borrador</button>
+                    <button class="btn btn-artist btn-large" id="publish-btn">
+                        <i class="fas fa-rocket"></i> Publicar obra
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Preview Sidebar -->
+            <div class="preview-sidebar">
+                <h2>Vista previa</h2>
+                <div class="preview-card">
+                    <div class="preview-image" id="sidebar-preview">
+                        <span>Vista previa de la obra</span>
+                    </div>
+                    <div class="preview-details">
+                        <div class="preview-title" id="preview-title">Título de la obra</div>
+                        <div class="preview-artist">
+                            <div class="artist-avatar">JD</div>
+                            <span>Juan Delgado</span>
+                        </div>
+                        <p id="preview-description">Descripción de la obra aparecerá aquí.</p>
+                        <div class="preview-meta">
+                            <span id="preview-date">Hoy</span>
+                            <span id="preview-category">Categoría</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tips-section">
+                    <h3>Consejos para Artistas</h3>
+                    <ul>
+                        <li>Usa un título que capture la esencia de tu obra</li>
+                        <li>Describe tu proceso creativo y técnicas utilizadas</li>
+                        <li>Incluye etiquetas relevantes para mejorar la visibilidad</li>
+                        <li>Sube imágenes en alta resolución (mín. 2000px en el lado más largo)</li>
+                        <li>Considera ofrecer impresiones para monetizar tu trabajo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="subirobras.html"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="mi.perfil.html"><i class="fas fa-chevron-right"></i> Mi Perfil</a></li>
+                    <li><a href="#estadisticas"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="#recursos"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="#vender"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="#ayuda"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="#contacto"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="#terminos"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="#privacidad"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const previewContainer = document.getElementById('preview-container');
+        const imagePreview = document.getElementById('image-preview');
+        const fileInfo = document.getElementById('file-info');
+        const sidebarPreview = document.getElementById('sidebar-preview');
+        const publishBtn = document.getElementById('publish-btn');
+        const forSaleCheckbox = document.getElementById('for-sale');
+        const priceContainer = document.getElementById('price-container');
+        
+        // Form elements for preview
+        const titleInput = document.getElementById('title');
+        const descriptionInput = document.getElementById('description');
+        const categoryInput = document.getElementById('category');
+        const previewTitle = document.getElementById('preview-title');
+        const previewDescription = document.getElementById('preview-description');
+        const previewDate = document.getElementById('preview-date');
+        const previewCategory = document.getElementById('preview-category');
+        
+        // Tags functionality
+        const tagContainer = document.getElementById('tag-container');
+        const tagInput = document.getElementById('tag-input');
+        
+        // Artist options
+        const optionCards = document.querySelectorAll('.option-card');
+        
+        // Event Listeners
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelection(e.dataTransfer.files[0]);
+            }
+        });
+        
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                handleFileSelection(fileInput.files[0]);
+            }
+        });
+        
+        forSaleCheckbox.addEventListener('change', () => {
+            priceContainer.style.display = forSaleCheckbox.checked ? 'block' : 'none';
+        });
+        
+        // Update preview when form inputs change
+        titleInput.addEventListener('input', updatePreview);
+        descriptionInput.addEventListener('input', updatePreview);
+        categoryInput.addEventListener('change', updatePreview);
+        
+        // Tag functionality
+        tagInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && tagInput.value.trim() !== '') {
+                e.preventDefault();
+                addTag(tagInput.value.trim());
+                tagInput.value = '';
+            }
+        });
+        
+        // Artist option selection
+        optionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('selected');
+            });
+        });
+        
+        // Publish button
+        publishBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Basic validation
+            if (!titleInput.value.trim()) {
+                alert('Por favor, añade un título a tu obra');
+                titleInput.focus();
+                return;
+            }
+            
+            if (!categoryInput.value) {
+                alert('Por favor, selecciona una categoría');
+                categoryInput.focus();
+                return;
+            }
+            
+            if (!fileInput.files.length) {
+                alert('Por favor, selecciona un archivo para subir');
+                return;
+            }
+            
+            // In a real application, you would submit the form here
+            alert('¡Obra publicada exitosamente!');
+            // Reset form
+            document.querySelectorAll('input, textarea, select').forEach(element => {
+                if (element.type !== 'file') {
+                    element.value = '';
+                }
+            });
+            previewContainer.style.display = 'none';
+            sidebarPreview.innerHTML = '<span>Vista previa de la obra</span>';
+            updatePreview();
+            
+            // Clear tags
+            document.querySelectorAll('.tag').forEach(tag => tag.remove());
+            
+            // Clear selected options
+            optionCards.forEach(card => {
+                card.classList.remove('selected');
+            });
+        });
+        
+        // Functions
+        function handleFileSelection(file) {
+            // Check file type
+            const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/vnd.adobe.photoshop', 'application/postscript', 'application/x-blender'];
+            if (!validTypes.includes(file.type)) {
+                alert('Por favor, selecciona un archivo de imagen válido (JPG, PNG, GIF, PSD, AI, BLEND)');
+                return;
+            }
+            
+            // Check file size (max 20MB)
+            if (file.size > 20 * 1024 * 1024) {
+                alert('El archivo es demasiado grande. Máximo 20MB permitidos.');
+                return;
+            }
+            
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                previewContainer.style.display = 'block';
+                
+                // Update sidebar preview
+                sidebarPreview.innerHTML = '';
+                const sidebarImg = document.createElement('img');
+                sidebarImg.src = e.target.result;
+                sidebarImg.style.width = '100%';
+                sidebarImg.style.height = '100%';
+                sidebarImg.style.objectFit = 'cover';
+                sidebarPreview.appendChild(sidebarImg);
+                
+                // Update file info
+                fileInfo.textContent = `${file.name} (${formatFileSize(file.size)})`;
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + " bytes";
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+            else return (bytes / 1048576).toFixed(1) + " MB";
+        }
+        
+        function updatePreview() {
+            previewTitle.textContent = titleInput.value || 'Título de la obra';
+            previewDescription.textContent = descriptionInput.value || 'Descripción de la obra aparecerá aquí.';
+            
+            const categoryText = categoryInput.options[categoryInput.selectedIndex].text;
+            previewCategory.textContent = categoryText !== 'Selecciona una categoría' ? categoryText : 'Categoría';
+            
+            // Update date to current
+            const now = new Date();
+            previewDate.textContent = 'Hoy';
+        }
+        
+        function addTag(text) {
+            const tag = document.createElement('div');
+            tag.className = 'tag';
+            tag.innerHTML = `${text} <span class="tag-remove">×</span>`;
+            
+            tag.querySelector('.tag-remove').addEventListener('click', () => {
+                tag.remove();
+            });
+            
+            tagContainer.insertBefore(tag, tagInput);
+        }
+        
+        // Initialize preview
+        updatePreview();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Ayuda - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Help Categories */
+        .help-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(253, 191, 211, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: var(--color-accent);
+        }
+        
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+        
+        .category-description {
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+        }
+        
+        .category-link {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .category-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--color-text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #FDBFD3, #FFCFE2);
+            margin: 0.8rem 0;
+            border-radius: 2px;
+        }
+        
+        .faq-categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        
+        .faq-category {
+            padding: 10px 20px;
+            background-color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .faq-category:hover {
+            background-color: var(--color-primary);
+        }
+        
+        .faq-category.active {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        .faq-container {
+            background-color: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            color: var(--color-text);
+        }
+        
+        .faq-question:hover {
+            background-color: var(--color-primary);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: var(--color-text-light);
+        }
+        
+        .faq-answer.active {
+            padding: 0 25px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s;
+            color: var(--color-accent);
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            margin-bottom: 50px;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+        
+        .contact-methods {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(253, 191, 211, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-text);
+        }
+        
+        .contact-details p {
+            color: var(--color-text-light);
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--color-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--color-accent);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        /* Resources Section */
+        .resources-section {
+            margin-bottom: 50px;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .resource-card {
+            background-color: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: rgba(253, 191, 211, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+        
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+        
+        .resource-description {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+        
+        .resource-link {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="galeria.html"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="miperfil.html"><i class="fas fa-user"></i> Mi Espacio</a>
+                <a href="centro-ayuda.html" class="active"><i class="fas fa-question-circle"></i> Ayuda</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" onclick="openLoginModal()">Iniciar Sesión</a>
+                <a href="#" class="btn btn-filled" onclick="openRegisterModal()">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Centro de Ayuda</h1>
+            <p class="page-subtitle">Encuentra respuestas a tus preguntas, recursos útiles y soporte personalizado para sacar el máximo provecho a IDM Studio Art.</p>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar ayuda, preguntas frecuentes...">
+                <button class="btn btn-filled">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Help Categories -->
+        <section class="help-categories">
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-user"></i></div>
+                <h3 class="category-title">Cuenta y Perfil</h3>
+                <p class="category-description">Configuración de cuenta, verificación, privacidad y gestión de perfil.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-upload"></i></div>
+                <h3 class="category-title">Subir Obras</h3>
+                <p class="category-description">Formatos aceptados, tamaños, derechos de autor y problemas de carga.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3 class="category-title">Ventas y Pagos</h3>
+                <p class="category-description">Configuración de precios, comisiones, métodos de pago y retiros.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-chart-bar"></i></div>
+                <h3 class="category-title">Estadísticas</h3>
+                <p class="category-description">Interpretación de métricas, análisis de audiencia y optimización.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="category-title">Seguridad y Privacidad</h3>
+                <p class="category-description">Protección de cuenta, derechos de autor y políticas de privacidad.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="category-card">
+                <div class="category-icon"><i class="fas fa-tools"></i></div>
+                <h3 class="category-title">Problemas Técnicos</h3>
+                <p class="category-description">Solución de errores, problemas de rendimiento y compatibilidad.</p>
+                <a href="#" class="category-link">Ver artículos <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+        
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="section-header">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+            </div>
+            
+            <div class="faq-categories">
+                <div class="faq-category active" data-category="all">Todas</div>
+                <div class="faq-category" data-category="account">Cuenta</div>
+                <div class="faq-category" data-category="upload">Subir Obras</div>
+                <div class="faq-category" data-category="sales">Ventas</div>
+                <div class="faq-category" data-category="technical">Técnicas</div>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item" data-category="account">
+                    <div class="faq-question">
+                        <span>¿Cómo puedo verificar mi cuenta de artista?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Para verificar tu cuenta de artista, necesitas completar tu perfil con información detallada, subir al menos 5 obras de calidad y solicitar la verificación desde la sección "Configuración de cuenta". El proceso de revisión puede tomar hasta 3 días hábiles.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="upload">
+                    <div class="faq-question">
+                        <span>¿Qué formatos de archivo son aceptados para subir obras?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceptamos los siguientes formatos: JPG, PNG, GIF (animado y estático), y PDF. Para obras en 3D, aceptamos OBJ, FBX y STL. El tamaño máximo por archivo es de 50MB. Recomendamos usar formatos de alta calidad para mostrar mejor tu trabajo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="sales">
+                    <div class="faq-question">
+                        <span>¿Cómo funcionan las comisiones por venta?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>IDM Studio Art aplica una comisión del 15% sobre cada venta. Esta comisión cubre los costos de procesamiento de pagos, mantenimiento de la plataforma y servicios de marketing. Recibirás el 85% del precio de venta, que se depositará en tu cuenta dentro de los 7 días hábiles siguientes a la venta.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="technical">
+                    <div class="faq-question">
+                        <span>¿Por qué mi imagen no se carga correctamente?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Si tu imagen no se carga correctamente, verifica lo siguiente: 1) El formato es compatible (JPG, PNG, GIF), 2) El tamaño del archivo no supera los 50MB, 3) La imagen no está corrupta, 4) Tu conexión a internet es estable. Si el problema persiste, intenta usar un navegador diferente o contacta a nuestro equipo de soporte.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="account">
+                    <div class="faq-question">
+                        <span>¿Puedo cambiar mi nombre de usuario después de crear mi cuenta?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, puedes cambiar tu nombre de usuario desde la sección "Configuración de cuenta". Ten en cuenta que solo puedes realizar este cambio una vez cada 30 días. Tu nombre de usuario anterior quedará disponible para otros usuarios después del cambio.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="sales">
+                    <div class="faq-question">
+                        <span>¿Cómo recibo los pagos por mis ventas?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Puedes recibir pagos a través de PayPal, transferencia bancaria o Payoneer. Configura tu método de pago preferido en la sección "Configuración de pagos" de tu cuenta. Los pagos se procesan automáticamente cada 15 días o cuando alcanzas un mínimo de $50 en ventas.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="technical">
+                    <div class="faq-question">
+                        <span>¿La plataforma es compatible con dispositivos móviles?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, IDM Studio Art es completamente responsive y funciona en dispositivos móviles, tablets y computadoras de escritorio. También tenemos una aplicación móvil disponible para iOS y Android que puedes descargar desde las tiendas oficiales.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-category="upload">
+                    <div class="faq-question">
+                        <span>¿Puedo subir obras que contengan desnudos artísticos?</span>
+                        <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, permitimos desnudos artísticos siempre que tengan valor artístico y no sean pornográficos. Sin embargo, estas obras se marcarán como contenido sensible y solo serán visibles para usuarios que hayan activado la opción de ver contenido para adultos en su configuración.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="section-header">
+                <h2 class="section-title">Contacta con Nosotros</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Opciones de Contacto</h3>
+                    
+                    <ul class="contact-methods">
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-details">
+                                <h4>Correo Electrónico</h4>
+                                <p>soporte@idmstudioart.com</p>
+                                <p>Respuesta en 24-48 horas</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-comments"></i></div>
+                            <div class="contact-details">
+                                <h4>Chat en Vivo</h4>
+                                <p>Disponible de 9:00 a 18:00 (GMT-5)</p>
+                                <p>Respuesta inmediata</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-details">
+                                <h4>Teléfono</h4>
+                                <p>+1 (555) 123-4567</p>
+                                <p>Lunes a Viernes, 9:00-17:00</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                            <div class="contact-details">
+                                <h4>Redes Sociales</h4>
+                                <p>@IDMStudioArt</p>
+                                <p>Respuesta en 1-2 días</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <h3>Horarios de Atención</h3>
+                    <p>Nuestro equipo de soporte está disponible de lunes a viernes de 9:00 a 18:00 (GMT-5). Para emergencias fuera de este horario, utiliza nuestro formulario de contacto y te responderemos lo antes posible.</p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Formulario de Contacto</h3>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo *</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto *</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="technical">Problema Técnico</option>
+                                <option value="account">Problema con Cuenta</option>
+                                <option value="sales">Consulta sobre Ventas</option>
+                                <option value="copyright">Derechos de Autor</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" class="form-control" required placeholder="Describe tu problema o consulta en detalle..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="attachment">Archivos Adjuntos</label>
+                            <input type="file" id="attachment" class="form-control">
+                            <small>Puedes adjuntar capturas de pantalla u otros archivos relevantes (máx. 10MB)</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-filled btn-full">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Resources Section -->
+        <section class="resources-section">
+            <div class="section-header">
+                <h2 class="section-title">Recursos Adicionales</h2>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-book"></i></div>
+                    <h3 class="resource-title">Guía para Artistas</h3>
+                    <p class="resource-description">Aprende a optimizar tu perfil, promocionar tu trabajo y aumentar tus ventas en la plataforma.</p>
+                    <a href="#" class="resource-link">Descargar Guía <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-video"></i></div>
+                    <h3 class="resource-title">Tutoriales en Video</h3>
+                    <p class="resource-description">Videotutoriales paso a paso sobre cómo usar todas las funciones de IDM Studio Art.</p>
+                    <a href="#" class="resource-link">Ver Tutoriales <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3 class="resource-title">Términos y Condiciones</h3>
+                    <p class="resource-description">Consulta nuestros términos de servicio, políticas de privacidad y derechos de autor.</p>
+                    <a href="#" class="resource-link">Leer Documentos <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="resource-title">Comunidad de Artistas</h3>
+                    <p class="resource-description">Únete a nuestra comunidad para compartir experiencias y recibir consejos de otros artistas.</p>
+                    <a href="#" class="resource-link">Unirse a la Comunidad <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="concursos.html"><i class="fas fa-chevron-right"></i> Concursos</a></li>
+                    <li><a href="#eventos"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="subirobras.html"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="perfilartista.html"><i class="fas fa-chevron-right"></i> Perfil de Artista</a></li>
+                    <li><a href="estadisticas.html"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="recursos.html"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="vender-arte.html"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="centroayuda.html"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="terminosycondiciones.html"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="politicadeprivacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="FAQ.html"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de preguntas frecuentes
+        const faqData = {
+            all: [
+                {
+                    question: "¿Cómo puedo verificar mi cuenta de artista?",
+                    answer: "Para verificar tu cuenta de artista, necesitas completar tu perfil con información detallada, subir al menos 5 obras de calidad y solicitar la verificación desde la sección 'Configuración de cuenta'. El proceso de revisión puede tomar hasta 3 días hábiles."
+                },
+                {
+                    question: "¿Qué formatos de archivo son aceptados para subir obras?",
+                    answer: "Aceptamos los siguientes formatos: JPG, PNG, GIF (animado y estático), y PDF. Para obras en 3D, aceptamos OBJ, FBX y STL. El tamaño máximo por archivo es de 50MB. Recomendamos usar formatos de alta calidad para mostrar mejor tu trabajo."
+                },
+                {
+                    question: "¿Cómo funcionan las comisiones por venta?",
+                    answer: "IDM Studio Art aplica una comisión del 15% sobre cada venta. Esta comisión cubre los costos de procesamiento de pagos, mantenimiento de la plataforma y servicios de marketing. Recibirás el 85% del precio de venta, que se depositará en tu cuenta dentro de los 7 días hábiles siguientes a la venta."
+                },
+                {
+                    question: "¿Por qué mi imagen no se carga correctamente?",
+                    answer: "Si tu imagen no se carga correctamente, verifica lo siguiente: 1) El formato es compatible (JPG, PNG, GIF), 2) El tamaño del archivo no supera los 50MB, 3) La imagen no está corrupta, 4) Tu conexión a internet es estable. Si el problema persiste, intenta usar un navegador diferente o contacta a nuestro equipo de soporte."
+                },
+                {
+                    question: "¿Puedo cambiar mi nombre de usuario después de crear mi cuenta?",
+                    answer: "Sí, puedes cambiar tu nombre de usuario desde la sección 'Configuración de cuenta'. Ten en cuenta que solo puedes realizar este cambio una vez cada 30 días. Tu nombre de usuario anterior quedará disponible para otros usuarios después del cambio."
+                },
+                {
+                    question: "¿Cómo recibo los pagos por mis ventas?",
+                    answer: "Puedes recibir pagos a través de PayPal, transferencia bancaria o Payoneer. Configura tu método de pago preferido en la sección 'Configuración de pagos' de tu cuenta. Los pagos se procesan automáticamente cada 15 días o cuando alcanzas un mínimo de $50 en ventas."
+                },
+                {
+                    question: "¿La plataforma es compatible con dispositivos móviles?",
+                    answer: "Sí, IDM Studio Art es completamente responsive y funciona en dispositivos móviles, tablets y computadoras de escritorio. También tenemos una aplicación móvil disponible para iOS y Android que puedes descargar desde las tiendas oficiales."
+                },
+                {
+                    question: "¿Puedo subir obras que contengan desnudos artísticos?",
+                    answer: "Sí, permitimos desnudos artísticos siempre que tengan valor artístico y no sean pornográficos. Sin embargo, estas obras se marcarán como contenido sensible y solo serán visibles para usuarios que hayan activado la opción de ver contenido para adultos en su configuración."
+                }
+            ],
+            account: [
+                {
+                    question: "¿Cómo puedo verificar mi cuenta de artista?",
+                    answer: "Para verificar tu cuenta de artista, necesitas completar tu perfil con información detallada, subir al menos 5 obras de calidad y solicitar la verificación desde la sección 'Configuración de cuenta'. El proceso de revisión puede tomar hasta 3 días hábiles."
+                },
+                {
+                    question: "¿Puedo cambiar mi nombre de usuario después de crear mi cuenta?",
+                    answer: "Sí, puedes cambiar tu nombre de usuario desde la sección 'Configuración de cuenta'. Ten en cuenta que solo puedes realizar este cambio una vez cada 30 días. Tu nombre de usuario anterior quedará disponible para otros usuarios después del cambio."
+                }
+            ],
+            upload: [
+                {
+                    question: "¿Qué formatos de archivo son aceptados para subir obras?",
+                    answer: "Aceptamos los siguientes formatos: JPG, PNG, GIF (animado y estático), y PDF. Para obras en 3D, aceptamos OBJ, FBX y STL. El tamaño máximo por archivo es de 50MB. Recomendamos usar formatos de alta calidad para mostrar mejor tu trabajo."
+                },
+                {
+                    question: "¿Puedo subir obras que contengan desnudos artísticos?",
+                    answer: "Sí, permitimos desnudos artísticos siempre que tengan valor artístico y no sean pornográficos. Sin embargo, estas obras se marcarán como contenido sensible y solo serán visibles para usuarios que hayan activado la opción de ver contenido para adultos en su configuración."
+                }
+            ],
+            sales: [
+                {
+                    question: "¿Cómo funcionan las comisiones por venta?",
+                    answer: "IDM Studio Art aplica una comisión del 15% sobre cada venta. Esta comisión cubre los costos de procesamiento de pagos, mantenimiento de la plataforma y servicios de marketing. Recibirás el 85% del precio de venta, que se depositará en tu cuenta dentro de los 7 días hábiles siguientes a la venta."
+                },
+                {
+                    question: "¿Cómo recibo los pagos por mis ventas?",
+                    answer: "Puedes recibir pagos a través de PayPal, transferencia bancaria o Payoneer. Configura tu método de pago preferido en la sección 'Configuración de pagos' de tu cuenta. Los pagos se procesan automáticamente cada 15 días o cuando alcanzas un mínimo de $50 en ventas."
+                }
+            ],
+            technical: [
+                {
+                    question: "¿Por qué mi imagen no se carga correctamente?",
+                    answer: "Si tu imagen no se carga correctamente, verifica lo siguiente: 1) El formato es compatible (JPG, PNG, GIF), 2) El tamaño del archivo no supera los 50MB, 3) La imagen no está corrupta, 4) Tu conexión a internet es estable. Si el problema persiste, intenta usar un navegador diferente o contacta a nuestro equipo de soporte."
+                },
+                {
+                    question: "¿La plataforma es compatible con dispositivos móviles?",
+                    answer: "Sí, IDM Studio Art es completamente responsive y funciona en dispositivos móviles, tablets y computadoras de escritorio. También tenemos una aplicación móvil disponible para iOS y Android que puedes descargar desde las tiendas oficiales."
+                }
+            ]
+        };
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            setupFAQAccordion();
+            setupFAQCategories();
+            setupSearchFunctionality();
+            setupContactForm();
+        });
+
+        // Configurar acordeón de preguntas frecuentes
+        function setupFAQAccordion() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                
+                question.addEventListener('click', () => {
+                    // Cerrar todas las demás respuestas
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                            otherItem.querySelector('.faq-answer').classList.remove('active');
+                        }
+                    });
+                    
+                    // Alternar la respuesta actual
+                    item.classList.toggle('active');
+                    answer.classList.toggle('active');
+                });
+            });
+        }
+
+        // Configurar filtros de categorías FAQ
+        function setupFAQCategories() {
+            const faqCategories = document.querySelectorAll('.faq-category');
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqCategories.forEach(category => {
+                category.addEventListener('click', () => {
+                    // Remover clase active de todas las categorías
+                    faqCategories.forEach(c => c.classList.remove('active'));
+                    // Añadir clase active a la categoría clickeada
+                    category.classList.add('active');
+                    
+                    // Obtener la categoría seleccionada
+                    const selectedCategory = category.getAttribute('data-category');
+                    
+                    // Mostrar/ocultar preguntas según la categoría
+                    faqItems.forEach(item => {
+                        if (selectedCategory === 'all' || item.getAttribute('data-category') === selectedCategory) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Configurar funcionalidad de búsqueda
+        function setupSearchFunctionality() {
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim().toLowerCase();
+                
+                if (searchTerm) {
+                    // En una aplicación real, aquí se haría una búsqueda en el servidor
+                    // Por ahora, simularemos una búsqueda en las preguntas locales
+                    
+                    const faqItems = document.querySelectorAll('.faq-item');
+                    let foundResults = false;
+                    
+                    faqItems.forEach(item => {
+                        const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                        const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                        
+                        if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                            item.style.display = 'block';
+                            foundResults = true;
+                            
+                            // Resaltar el término de búsqueda
+                            const questionText = item.querySelector('.faq-question span');
+                            const answerText = item.querySelector('.faq-answer p');
+                            
+                            questionText.innerHTML = highlightText(questionText.textContent, searchTerm);
+                            answerText.innerHTML = highlightText(answerText.textContent, searchTerm);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                    
+                    if (!foundResults) {
+                        alert('No se encontraron resultados para: ' + searchTerm);
+                    }
+                }
+            }
+            
+            function highlightText(text, term) {
+                const regex = new RegExp(`(${term})`, 'gi');
+                return text.replace(regex, '<mark>$1</mark>');
+            }
+        }
+
+        // Configurar formulario de contacto
+        function setupContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación básica
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !subject || !message) {
+                    alert('Por favor, completa todos los campos obligatorios.');
+                    return;
+                }
+                
+                // Simular envío
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                submitButton.classList.add('loading');
+                submitButton.textContent = 'Enviando...';
+                
+                setTimeout(() => {
+                    alert('¡Mensaje enviado correctamente! Te contactaremos en un plazo de 24-48 horas.');
+                    contactForm.reset();
+                    submitButton.classList.remove('loading');
+                    submitButton.textContent = 'Enviar Mensaje';
+                }, 1500);
+            });
+        }
+
+        // Funciones básicas para los modales (simuladas)
+        function openRegisterModal() {
+            alert("Funcionalidad de registro - En una implementación completa, se abriría el modal de registro.");
+        }
+
+        function openLoginModal() {
+            alert("Funcionalidad de inicio de sesión - En una implementación completa, se abriría el modal de inicio de sesión.");
+        }
+    </script>
+</body>
+</html>

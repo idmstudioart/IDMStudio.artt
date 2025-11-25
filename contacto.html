@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-bottom: 50px;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .contact-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+        
+        .contact-description {
+            color: var(--color-text-light);
+            margin-bottom: 30px;
+        }
+        
+        .contact-methods {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            background-color: var(--color-primary);
+        }
+        
+        .contact-method:hover {
+            background-color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details p {
+            color: var(--color-text-light);
+            margin-bottom: 5px;
+        }
+        
+        .contact-details a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .contact-form {
+            background-color: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+        
+        .form-description {
+            color: var(--color-text-light);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--color-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+        
+        .form-note {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .map-container {
+            background-color: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            height: 400px;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-light) 0%, var(--color-secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        /* FAQ Preview */
+        .faq-preview {
+            margin-bottom: 50px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .faq-card {
+            background-color: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .faq-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .faq-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .faq-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .faq-description {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+        
+        .faq-link {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .faq-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="explorar.html"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="perfil-artista.html"><i class="fas fa-user"></i> Mi Perfil</a>
+                <a href="subir-obra.html"><i class="fas fa-upload"></i> Subir Obra</a>
+                <a href="estadisticas.html"><i class="fas fa-chart-line"></i> Estadísticas</a>
+                <a href="recursos.html"><i class="fas fa-tools"></i> Recursos</a>
+                <a href="vender-arte.html"><i class="fas fa-shopping-cart"></i> Vender Arte</a>
+                <a href="centro-ayuda.html"><i class="fas fa-question-circle"></i> Centro de Ayuda</a>
+                <a href="contacto.html" class="active"><i class="fas fa-envelope"></i> Contacto</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="notificaciones.html" style="font-size: 1.2rem; color: #555;"><i class="fas fa-bell"></i></a>
+                <a href="mensajes.html" style="font-size: 1.2rem; color: #555;"><i class="fas fa-envelope"></i></a>
+                <a href="perfil-artista.html" class="btn btn-outline">Mi Cuenta</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Contáctanos</h1>
+            <p class="page-subtitle">¿Tienes preguntas, comentarios o necesitas ayuda? Estamos aquí para asistirte. Ponte en contacto con nuestro equipo de soporte.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Información de Contacto</h2>
+                    <p class="contact-description">Puedes contactarnos a través de cualquiera de los siguientes métodos. Nuestro equipo está listo para ayudarte con cualquier consulta.</p>
+                    
+                    <ul class="contact-methods">
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-details">
+                                <h3>Correo Electrónico</h3>
+                                <p>Para consultas generales y soporte</p>
+                                <a href="mailto:hola@idmstudioart.com">hola@idmstudioart.com</a>
+                                <p><strong>Soporte Técnico:</strong> soporte@idmstudioart.com</p>
+                                <p><strong>Colaboraciones:</strong> colaboraciones@idmstudioart.com</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-details">
+                                <h3>Teléfono</h3>
+                                <p>Disponible de lunes a viernes</p>
+                                <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                                <p><strong>Horario:</strong> 9:00 - 18:00 (GMT-5)</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-comments"></i></div>
+                            <div class="contact-details">
+                                <h3>Chat en Vivo</h3>
+                                <p>Soporte inmediato durante horario laboral</p>
+                                <p>Disponible en la plataforma y aplicación móvil</p>
+                                <p><strong>Respuesta:</strong> Inmediata</p>
+                            </div>
+                        </li>
+                        
+                        <li class="contact-method">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-details">
+                                <h3>Oficina Principal</h3>
+                                <p>123 Calle Creatividad</p>
+                                <p>Ciudad Arte, CP 12345</p>
+                                <p>Madrid, España</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <h3>Síguenos en Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <div class="form-header">
+                        <h2 class="form-title">Envíanos un Mensaje</h2>
+                        <p class="form-description">Completa el formulario y te responderemos lo antes posible.</p>
+                    </div>
+                    
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo *</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto *</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="general">Consulta General</option>
+                                <option value="technical">Problema Técnico</option>
+                                <option value="account">Problema con Mi Cuenta</option>
+                                <option value="sales">Consulta sobre Ventas</option>
+                                <option value="collaboration">Propuesta de Colaboración</option>
+                                <option value="copyright">Derechos de Autor</option>
+                                <option value="other">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" class="form-control" required placeholder="Describe tu consulta o problema en detalle..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="attachment">Archivos Adjuntos</label>
+                            <input type="file" id="attachment" class="form-control">
+                            <small>Puedes adjuntar capturas de pantalla u otros archivos relevantes (máx. 10MB)</small>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <p class="form-note">* Campos obligatorios</p>
+                            <button type="submit" class="btn btn-filled">Enviar Mensaje</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="section-header">
+                <h2 class="section-title">Nuestra Ubicación</h2>
+                <a href="#" class="btn btn-outline">Ver en Google Maps</a>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Oficinas de IDM Studio Art</h3>
+                    <p>123 Calle Creatividad, Ciudad Arte, Madrid, España</p>
+                    <p>En un entorno real, aquí se mostraría un mapa interactivo</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ Preview -->
+        <section class="faq-preview">
+            <div class="section-header">
+                <h2 class="section-title">¿Necesitas Ayuda Rápida?</h2>
+                <a href="centro-ayuda.html" class="btn btn-outline">Ver Centro de Ayuda</a>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <div class="faq-icon"><i class="fas fa-user"></i></div>
+                    <h3 class="faq-title">Problemas con la Cuenta</h3>
+                    <p class="faq-description">¿Problemas para acceder, verificar tu cuenta o cambiar tu información?</p>
+                    <a href="centro-ayuda.html" class="faq-link">Encontrar Soluciones <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="faq-title">Subir Obras</h3>
+                    <p class="faq-description">¿Problemas con formatos, tamaños de archivo o derechos de autor?</p>
+                    <a href="centro-ayuda.html" class="faq-link">Ver Guías <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="faq-card">
+                    <div class="faq-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <h3 class="faq-title">Ventas y Pagos</h3>
+                    <p class="faq-description">¿Consultas sobre comisiones, métodos de pago o retiros?</p>
+                    <a href="centro-ayuda.html" class="faq-link">Resolver Dudas <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="explorar.html"><i class="fas fa-chevron-right"></i> Explorar</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="eventos.html"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="subir-obra.html"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="vender-arte.html"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                    <li><a href="estadisticas.html"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="recursos.html"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="centro-ayuda.html"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="terminos.html"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="privacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="faq.html"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            setupContactForm();
+            setupInteractiveElements();
+        });
+
+        // Configurar formulario de contacto
+        function setupContactForm() {
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación básica
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+                
+                if (!name || !email || !subject || !message) {
+                    showNotification('Por favor, completa todos los campos obligatorios.', 'error');
+                    return;
+                }
+                
+                // Validación de email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNotification('Por favor, introduce una dirección de correo electrónico válida.', 'error');
+                    return;
+                }
+                
+                // Simular envío
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                submitButton.classList.add('loading');
+                submitButton.textContent = 'Enviando...';
+                submitButton.disabled = true;
+                
+                // Simular delay de red
+                setTimeout(() => {
+                    showNotification('¡Mensaje enviado correctamente! Te contactaremos en un plazo de 24-48 horas.', 'success');
+                    contactForm.reset();
+                    
+                    submitButton.classList.remove('loading');
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 2000);
+            });
+        }
+
+        // Configurar elementos interactivos
+        function setupInteractiveElements() {
+            // Efecto hover mejorado para métodos de contacto
+            const contactMethods = document.querySelectorAll('.contact-method');
+            
+            contactMethods.forEach(method => {
+                method.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+                
+                method.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+            
+            // Efecto para enlaces sociales
+            const socialLinks = document.querySelectorAll('.social-link');
+            
+            socialLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.1)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Mostrar información adicional según el asunto seleccionado
+            const subjectSelect = document.getElementById('subject');
+            const messageTextarea = document.getElementById('message');
+            
+            subjectSelect.addEventListener('change', function() {
+                const subject = this.value;
+                let placeholder = "Describe tu consulta o problema en detalle...";
+                
+                switch(subject) {
+                    case 'technical':
+                        placeholder = "Describe el problema técnico que estás experimentando. Incluye detalles como el navegador que usas, pasos para reproducir el problema y cualquier mensaje de error...";
+                        break;
+                    case 'account':
+                        placeholder = "Describe el problema con tu cuenta. Incluye tu nombre de usuario y cualquier información relevante...";
+                        break;
+                    case 'sales':
+                        placeholder = "Describe tu consulta sobre ventas. Incluye información sobre obras, precios o cualquier duda relacionada con transacciones...";
+                        break;
+                    case 'copyright':
+                        placeholder = "Describe tu consulta sobre derechos de autor. Proporciona toda la información relevante sobre la obra en cuestión...";
+                        break;
+                    case 'collaboration':
+                        placeholder = "Describe tu propuesta de colaboración. Incluye información sobre tu proyecto, objetivos y cómo te gustaría colaborar con nosotros...";
+                        break;
+                }
+                
+                messageTextarea.placeholder = placeholder;
+            });
+        }
+
+        // Función para mostrar notificaciones
+        function showNotification(message, type) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 400px;
+            `;
+            
+            // Estilo según el tipo
+            if (type === 'success') {
+                notification.style.backgroundColor = '#4CAF50';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = '#F44336';
+            } else {
+                notification.style.backgroundColor = '#FDBFD3';
+            }
+            
+            // Añadir al documento
+            document.body.appendChild(notification);
+            
+            // Animación de entrada
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remover después de 5 segundos
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 5000);
+            
+            // Permitir cerrar haciendo clic
+            notification.addEventListener('click', function() {
+                this.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (this.parentNode) {
+                        this.parentNode.removeChild(this);
+                    }
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>

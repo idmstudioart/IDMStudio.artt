@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos - IDM Studio Art</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --color-primary: #FDEEF5;
+            --color-secondary: #FFCFE2;
+            --color-accent: #FDBFD3;
+            --color-light: #E9EDF6;
+            --color-dark: #FDC9DA;
+            --color-text: #444;
+            --color-text-light: #666;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(253, 191, 211, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #FDBFD3;
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #FDBFD3, #FFCFE2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active {
+            color: #FDBFD3;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FDBFD3;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #FDBFD3;
+            color: #FDBFD3;
+        }
+
+        .btn-filled {
+            background: #FDBFD3;
+            color: white;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(253, 191, 211, 0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .page-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Categories Navigation */
+        .categories-nav {
+            background-color: white;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            overflow-x: auto;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .categories-list {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+        
+        .category-item {
+            padding: 10px 20px;
+            border-radius: 50px;
+            background-color: var(--color-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .category-item:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+        }
+        
+        .category-item.active {
+            background-color: var(--color-accent);
+            color: white;
+        }
+        
+        /* Featured Resources */
+        .featured-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--color-text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #FDBFD3, #FFCFE2);
+            margin: 0.8rem 0;
+            border-radius: 2px;
+        }
+        
+        .view-all {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-all:hover {
+            transform: translateX(5px);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .resource-card {
+            background-color: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .resource-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .resource-content {
+            padding: 20px;
+        }
+        
+        .resource-category {
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: rgba(253, 191, 211, 0.2);
+            color: var(--color-accent);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .resource-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--color-text);
+        }
+        
+        .resource-description {
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+        
+        .resource-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background-color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+        
+        .resource-stats {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Resources by Category */
+        .category-section {
+            margin-bottom: 50px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: rgba(253, 191, 211, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+        
+        .category-info {
+            flex: 1;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--color-text);
+        }
+        
+        .category-description {
+            color: var(--color-text-light);
+        }
+        
+        /* Toolkits Section */
+        .toolkits-section {
+            margin-bottom: 50px;
+        }
+        
+        .toolkit-card {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            border-radius: 18px;
+            padding: 40px;
+            color: white;
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        .toolkit-content {
+            flex: 1;
+        }
+        
+        .toolkit-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .toolkit-description {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .toolkit-image {
+            width: 200px;
+            height: 150px;
+            object-fit: contain;
+        }
+        
+        /* Community Resources */
+        .community-section {
+            margin-bottom: 50px;
+        }
+        
+        /* Submit Resource */
+        .submit-section {
+            background-color: white;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            margin-bottom: 50px;
+            border: 1px solid rgba(253, 191, 211, 0.2);
+        }
+        
+        .submit-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        
+        .submit-description {
+            color: var(--color-text-light);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+            color: #FDBFD3;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-column a i {
+            width: 20px;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-secondary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #444;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .toolkit-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .toolkit-image {
+                margin-top: 20px;
+            }
+
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .category-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <span class="logo-text">IDM Studio Art</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="galeria.html"><i class="fas fa-compass"></i> Explorar</a>
+                <a href="artistas.html"><i class="fas fa-users"></i> Artistas</a>
+                <a href="miperfil.html"><i class="fas fa-user"></i> Mi Espacio</a>
+                <a href="recursos.html" class="active"><i class="fas fa-tools"></i> Recursos</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" onclick="openLoginModal()">Iniciar Sesión</a>
+                <a href="#" class="btn btn-filled" onclick="openRegisterModal()">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Recursos para Artistas</h1>
+            <p class="page-subtitle">Encuentra brushes, texturas, tutoriales, plantillas y herramientas gratuitas para potenciar tu creatividad y mejorar tus habilidades artísticas.</p>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar recursos, tutoriales, brushes...">
+                <button class="btn btn-filled">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Categories Navigation -->
+        <section class="categories-nav">
+            <ul class="categories-list">
+                <li class="category-item active" data-category="all">Todos</li>
+                <li class="category-item" data-category="tutoriales">Tutoriales</li>
+                <li class="category-item" data-category="brushes">Brushes</li>
+                <li class="category-item" data-category="texturas">Texturas</li>
+                <li class="category-item" data-category="plantillas">Plantillas</li>
+                <li class="category-item" data-category="software">Software</li>
+                <li class="category-item" data-category="modelos">Modelos 3D</li>
+                <li class="category-item" data-category="referencias">Referencias</li>
+                <li class="category-item" data-category="guias">Guías</li>
+            </ul>
+        </section>
+        
+        <!-- Featured Resources -->
+        <section class="featured-section">
+            <div class="section-header">
+                <h2 class="section-title">Recursos Destacados</h2>
+                <a href="#" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Pack+Brushes" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Brushes</span>
+                        <h3 class="resource-title">Pack Premium de Brushes para Photoshop</h3>
+                        <p class="resource-description">Colección de 50 brushes profesionales para pintura digital y efectos especiales.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">DP</div>
+                                <span>DigitalArt Pro</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 2.4K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Tutorial" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Tutoriales</span>
+                        <h3 class="resource-title">Guía Completa de Iluminación en Pintura Digital</h3>
+                        <p class="resource-description">Aprende técnicas profesionales de iluminación para dar vida a tus ilustraciones.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">LM</div>
+                                <span>LightMaster</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-eye"></i> 15K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Texturas" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Texturas</span>
+                        <h3 class="resource-title">Colección de Texturas Orgánicas HD</h3>
+                        <p class="resource-description">Pack de 100 texturas de alta resolución para superficies orgánicas y naturales.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">TL</div>
+                                <span>TextureLab</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 3.1K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Tutorials Section -->
+        <section class="category-section">
+            <div class="category-header">
+                <div class="category-icon"><i class="fas fa-video"></i></div>
+                <div class="category-info">
+                    <h2 class="category-title">Tutoriales y Cursos</h2>
+                    <p class="category-description">Aprende nuevas técnicas y mejora tus habilidades con tutoriales creados por artistas profesionales.</p>
+                </div>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Tutorial+1" alt="Tutorial" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Tutoriales</span>
+                        <h3 class="resource-title">Anatomía para Artistas: Cuerpo Humano</h3>
+                        <p class="resource-description">Domina la anatomía humana para crear personajes realistas y bien proporcionados.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">AP</div>
+                                <span>AnatomyPro</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-eye"></i> 22K</div>
+                                <div class="stat"><i class="fas fa-clock"></i> 2h 15m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Tutorial+2" alt="Tutorial" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Tutoriales</span>
+                        <h3 class="resource-title">Creación de Entornos Fantásticos en Procreate</h3>
+                        <p class="resource-description">Aprende a diseñar mundos imaginarios desde cero usando Procreate.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">FA</div>
+                                <span>FantasyArt</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-eye"></i> 18K</div>
+                                <div class="stat"><i class="fas fa-clock"></i> 1h 45m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Tutorial+3" alt="Tutorial" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Tutoriales</span>
+                        <h3 class="resource-title">Teoría del Color Aplicada a la Ilustración</h3>
+                        <p class="resource-description">Comprende y aplica la teoría del color para crear armonías visuales impactantes.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">CM</div>
+                                <span>ColorMaster</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-eye"></i> 25K</div>
+                                <div class="stat"><i class="fas fa-clock"></i> 3h 10m</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Brushes Section -->
+        <section class="category-section">
+            <div class="category-header">
+                <div class="category-icon"><i class="fas fa-paint-brush"></i></div>
+                <div class="category-info">
+                    <h2 class="category-title">Brushes y Pinceles</h2>
+                    <p class="category-description">Amplía tu colección de brushes para Photoshop, Procreate, Clip Studio Paint y más.</p>
+                </div>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Brushes+1" alt="Brushes" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Brushes</span>
+                        <h3 class="resource-title">Brushes de Acuarela Realista</h3>
+                        <p class="resource-description">Set de 25 brushes que simulan técnicas de acuarela tradicional con resultados realistas.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">WA</div>
+                                <span>WatercolorArt</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 5.2K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Brushes+2" alt="Brushes" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Brushes</span>
+                        <h3 class="resource-title">Brushes para Efectos de Luz y Partículas</h3>
+                        <p class="resource-description">Crea efectos mágicos de luz, partículas y energía con este pack especializado.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">FX</div>
+                                <span>FXMaster</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 3.8K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Brushes+3" alt="Brushes" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Brushes</span>
+                        <h3 class="resource-title">Brushes de Textura para Pintura al Óleo</h3>
+                        <p class="resource-description">Imita la textura y el estilo de la pintura al óleo tradicional con estos brushes.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">OP</div>
+                                <span>OilPainter</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 2.9K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Toolkits Section -->
+        <section class="toolkits-section">
+            <div class="section-header">
+                <h2 class="section-title">Kits de Recursos Completos</h2>
+                <a href="#" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="toolkit-card">
+                <div class="toolkit-content">
+                    <h3 class="toolkit-title">Kit de Inicio para Artistas Digitales</h3>
+                    <p class="toolkit-description">Todo lo que necesitas para comenzar en el arte digital: brushes, texturas, paletas de color y tutoriales básicos.</p>
+                    <button class="btn btn-filled">Descargar Kit</button>
+                </div>
+                <img src="https://via.placeholder.com/200x150/FFFFFF/FDBFD3?text=Kit+Inicio" alt="Kit" class="toolkit-image">
+            </div>
+            
+            <div class="toolkit-card" style="background: linear-gradient(135deg, #FFCFE2, #FDC9DA);">
+                <div class="toolkit-content">
+                    <h3 class="toolkit-title">Kit de Fantasía y Concept Art</h3>
+                    <p class="toolkit-description">Recursos especializados para crear mundos fantásticos, criaturas y personajes de ciencia ficción.</p>
+                    <button class="btn btn-filled">Descargar Kit</button>
+                </div>
+                <img src="https://via.placeholder.com/200x150/FFFFFF/FFCFE2?text=Kit+Fantasía" alt="Kit" class="toolkit-image">
+            </div>
+        </section>
+        
+        <!-- Community Resources -->
+        <section class="community-section">
+            <div class="section-header">
+                <h2 class="section-title">Recursos de la Comunidad</h2>
+                <a href="#" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Comunidad+1" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Referencias</span>
+                        <h3 class="resource-title">Colección de Fotos de Referencia: Manos</h3>
+                        <p class="resource-description">100+ fotos de manos en diferentes poses para usar como referencia en tus ilustraciones.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">AR</div>
+                                <span>ArtReference</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 7.3K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Comunidad+2" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Plantillas</span>
+                        <h3 class="resource-title">Plantillas de Composición para Instagram</h3>
+                        <p class="resource-description">Diseña presentaciones profesionales para tus obras en redes sociales.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">SA</div>
+                                <span>SocialArt</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 4.5K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <img src="https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Comunidad+3" alt="Recurso" class="resource-image">
+                    <div class="resource-content">
+                        <span class="resource-category">Guias</span>
+                        <h3 class="resource-title">Guía de Precios para Artistas Freelance</h3>
+                        <p class="resource-description">Aprende a establecer precios justos para tus comisiones y trabajos freelance.</p>
+                        <div class="resource-meta">
+                            <div class="resource-author">
+                                <div class="author-avatar">FP</div>
+                                <span>FreelancePro</span>
+                            </div>
+                            <div class="resource-stats">
+                                <div class="stat"><i class="fas fa-download"></i> 6.2K</div>
+                                <div class="stat"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Submit Resource -->
+        <section class="submit-section">
+            <h2 class="submit-title">¿Tienes recursos para compartir?</h2>
+            <p class="submit-description">Comparte tus brushes, tutoriales, texturas o cualquier recurso útil con la comunidad de artistas y ayuda a otros a mejorar sus habilidades.</p>
+            <button class="btn btn-filled">Subir Recurso</button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>IDM Studio Art</h3>
+                <p>La plataforma definitiva para artistas digitales. Donde la creatividad y la tecnología se encuentran.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explorar</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galería</a></li>
+                    <li><a href="artistas.html"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                    <li><a href="concursos.html"><i class="fas fa-chevron-right"></i> Concursos</a></li>
+                    <li><a href="#eventos"><i class="fas fa-chevron-right"></i> Eventos</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Para Artistas</h3>
+                <ul>
+                    <li><a href="subirobras.html"><i class="fas fa-chevron-right"></i> Subir Obra</a></li>
+                    <li><a href="perfilartista.html"><i class="fas fa-chevron-right"></i> Perfil de Artista</a></li>
+                    <li><a href="estadisticas.html"><i class="fas fa-chevron-right"></i> Estadísticas</a></li>
+                    <li><a href="recursos.html"><i class="fas fa-chevron-right"></i> Recursos</a></li>
+                    <li><a href="vender-arte.html"><i class="fas fa-chevron-right"></i> Vender Arte</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Soporte</h3>
+                <ul>
+                    <li><a href="centroayuda.html"><i class="fas fa-chevron-right"></i> Centro de Ayuda</a></li>
+                    <li><a href="contacto.html"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="terminosycondiciones.html"><i class="fas fa-chevron-right"></i> Términos de Uso</a></li>
+                    <li><a href="politicadeprivacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="FAQ.html"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 IDM Studio Art. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #FDBFD3;"></i> para la comunidad creativa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de recursos
+        const resourcesData = {
+            all: [
+                {
+                    id: 1,
+                    title: "Pack Premium de Brushes para Photoshop",
+                    category: "brushes",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Pack+Brushes",
+                    description: "Colección de 50 brushes profesionales para pintura digital y efectos especiales.",
+                    author: "DigitalArt Pro",
+                    downloads: "2.4K",
+                    rating: "4.8"
+                },
+                {
+                    id: 2,
+                    title: "Guía Completa de Iluminación en Pintura Digital",
+                    category: "tutoriales",
+                    image: "https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Tutorial",
+                    description: "Aprende técnicas profesionales de iluminación para dar vida a tus ilustraciones.",
+                    author: "LightMaster",
+                    views: "15K",
+                    rating: "4.9"
+                },
+                {
+                    id: 3,
+                    title: "Colección de Texturas Orgánicas HD",
+                    category: "texturas",
+                    image: "https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Texturas",
+                    description: "Pack de 100 texturas de alta resolución para superficies orgánicas y naturales.",
+                    author: "TextureLab",
+                    downloads: "3.1K",
+                    rating: "4.7"
+                },
+                {
+                    id: 4,
+                    title: "Anatomy para Artistas: Cuerpo Humano",
+                    category: "tutoriales",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Tutorial+1",
+                    description: "Domina la anatomía humana para crear personajes realistas y bien proporcionados.",
+                    author: "AnatomyPro",
+                    views: "22K",
+                    duration: "2h 15m"
+                },
+                {
+                    id: 5,
+                    title: "Brushes de Acuarela Realista",
+                    category: "brushes",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Brushes+1",
+                    description: "Set de 25 brushes que simulan técnicas de acuarela tradicional con resultados realistas.",
+                    author: "WatercolorArt",
+                    downloads: "5.2K",
+                    rating: "4.9"
+                },
+                {
+                    id: 6,
+                    title: "Colección de Fotos de Referencia: Manos",
+                    category: "referencias",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Comunidad+1",
+                    description: "100+ fotos de manos en diferentes poses para usar como referencia en tus ilustraciones.",
+                    author: "ArtReference",
+                    downloads: "7.3K",
+                    rating: "4.9"
+                }
+            ],
+            tutoriales: [
+                {
+                    id: 2,
+                    title: "Guía Completa de Iluminación en Pintura Digital",
+                    category: "tutoriales",
+                    image: "https://via.placeholder.com/300x180/FFCFE2/FFFFFF?text=Tutorial",
+                    description: "Aprende técnicas profesionales de iluminación para dar vida a tus ilustraciones.",
+                    author: "LightMaster",
+                    views: "15K",
+                    rating: "4.9"
+                },
+                {
+                    id: 4,
+                    title: "Anatomy para Artistas: Cuerpo Humano",
+                    category: "tutoriales",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Tutorial+1",
+                    description: "Domina la anatomía humana para crear personajes realistas y bien proporcionados.",
+                    author: "AnatomyPro",
+                    views: "22K",
+                    duration: "2h 15m"
+                }
+            ],
+            brushes: [
+                {
+                    id: 1,
+                    title: "Pack Premium de Brushes para Photoshop",
+                    category: "brushes",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Pack+Brushes",
+                    description: "Colección de 50 brushes profesionales para pintura digital y efectos especiales.",
+                    author: "DigitalArt Pro",
+                    downloads: "2.4K",
+                    rating: "4.8"
+                },
+                {
+                    id: 5,
+                    title: "Brushes de Acuarela Realista",
+                    category: "brushes",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Brushes+1",
+                    description: "Set de 25 brushes que simulan técnicas de acuarela tradicional con resultados realistas.",
+                    author: "WatercolorArt",
+                    downloads: "5.2K",
+                    rating: "4.9"
+                }
+            ],
+            texturas: [
+                {
+                    id: 3,
+                    title: "Colección de Texturas Orgánicas HD",
+                    category: "texturas",
+                    image: "https://via.placeholder.com/300x180/FDC9DA/FFFFFF?text=Texturas",
+                    description: "Pack de 100 texturas de alta resolución para superficies orgánicas y naturales.",
+                    author: "TextureLab",
+                    downloads: "3.1K",
+                    rating: "4.7"
+                }
+            ],
+            referencias: [
+                {
+                    id: 6,
+                    title: "Colección de Fotos de Referencia: Manos",
+                    category: "referencias",
+                    image: "https://via.placeholder.com/300x180/FDBFD3/FFFFFF?text=Comunidad+1",
+                    description: "100+ fotos de manos en diferentes poses para usar como referencia en tus ilustraciones.",
+                    author: "ArtReference",
+                    downloads: "7.3K",
+                    rating: "4.9"
+                }
+            ]
+        };
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            setupCategoryFilters();
+            setupSearchFunctionality();
+        });
+
+        // Configurar filtros de categoría
+        function setupCategoryFilters() {
+            const categoryItems = document.querySelectorAll('.category-item');
+            
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remover clase active de todos los items
+                    categoryItems.forEach(i => i.classList.remove('active'));
+                    // Añadir clase active al item clickeado
+                    this.classList.add('active');
+                    
+                    // Obtener la categoría seleccionada
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filtrar y mostrar recursos
+                    filterResources(category);
+                });
+            });
+        }
+
+        // Filtrar recursos por categoría
+        function filterResources(category) {
+            // En una aplicación real, aquí se haría una llamada al servidor
+            // o se filtraría una base de datos local
+            
+            // Simular carga
+            const resourcesGrids = document.querySelectorAll('.resources-grid');
+            resourcesGrids.forEach(grid => {
+                grid.style.opacity = '0.5';
+            });
+            
+            // Simular delay de red
+            setTimeout(() => {
+                // Aquí iría la lógica real de filtrado
+                console.log(`Filtrando recursos por categoría: ${category}`);
+                
+                // Restaurar opacidad
+                resourcesGrids.forEach(grid => {
+                    grid.style.opacity = '1';
+                });
+            }, 500);
+        }
+
+        // Configurar funcionalidad de búsqueda
+        function setupSearchFunctionality() {
+            const searchInput = document.querySelector('.search-bar input');
+            const searchButton = document.querySelector('.search-bar button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    // En una aplicación real, aquí se haría una búsqueda en el servidor
+                    console.log(`Buscando: ${searchTerm}`);
+                    
+                    // Simular resultados de búsqueda
+                    alert(`Buscando recursos relacionados con: ${searchTerm}`);
+                }
+            }
+        }
+
+        // Funcionalidad para subir recursos
+        const uploadButton = document.querySelector('.submit-section .btn');
+        uploadButton.addEventListener('click', function() {
+            // En una aplicación real, esto abriría un formulario de subida
+            alert('Redirigiendo al formulario para subir recursos...');
+        });
+
+        // Funciones básicas para los modales (simuladas)
+        function openRegisterModal() {
+            alert("Funcionalidad de registro - En una implementación completa, se abriría el modal de registro.");
+        }
+
+        function openLoginModal() {
+            alert("Funcionalidad de inicio de sesión - En una implementación completa, se abriría el modal de inicio de sesión.");
+        }
+    </script>
+</body>
+</html>
